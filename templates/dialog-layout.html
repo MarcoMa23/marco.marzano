@@ -1,0 +1,74 @@
+﻿<!-- ======== DIALOG TEMPLATE ======== -->
+<!-- Snippet da inserire dentro il <body> di un prototipo.
+     Non e una pagina standalone. -->
+
+<!-- Bottone per aprire il dialog -->
+<button class="mud-button-filled mud-button-filled-primary" data-dialog-open="dialogExample">
+  Apri Dialog
+</button>
+
+<!-- Dialog Overlay -->
+<div id="dialogExample" class="mud-overlay" style="display: none;">
+  <div class="mud-dialog mud-dialog-md">
+
+    <div class="mud-dialog-title">
+      <span class="r-text-lg-semibold">{{TITOLO_DIALOG}}</span>
+      <button class="k-button k-button-clear" data-dialog-close>
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <div class="mud-dialog-content">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="k-form-field">
+            <label class="k-label">Campo 1</label>
+            <div class="k-textbox k-input k-input-md k-rounded-md k-input-outline">
+              <input class="k-input-inner" type="text">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="k-form-field">
+            <label class="k-label">Campo 2</label>
+            <div class="k-combobox k-input k-input-md k-rounded-md k-input-outline">
+              <input class="k-input-inner" type="text" placeholder="Seleziona...">
+              <button class="k-input-button"><span class="material-icons" style="font-size: 18px;">arrow_drop_down</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="k-form-field">
+            <label class="k-label">Data</label>
+            <div class="k-datepicker k-input k-input-md k-rounded-md k-input-outline">
+              <input class="k-input-inner" type="text" placeholder="gg/mm/aaaa">
+              <button class="k-input-button"><span class="material-icons" style="font-size: 18px;">calendar_today</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mud-dialog-actions">
+      <button class="mud-button-outlined mud-button-outlined-primary" data-dialog-close>Annulla</button>
+      <button class="mud-button-filled mud-button-filled-primary">Conferma</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- JS per open/close (gia incluso in base-prototype.html) -->
+<script>
+  document.addEventListener('click', function(e) {
+    var opener = e.target.closest('[data-dialog-open]');
+    if (opener) {
+      var dialog = document.getElementById(opener.dataset.dialogOpen);
+      if (dialog) dialog.style.display = 'flex';
+    }
+    var closer = e.target.closest('[data-dialog-close]');
+    if (closer) {
+      var dialog = closer.closest('.mud-overlay');
+      if (dialog) dialog.style.display = 'none';
+    }
+  });
+</script>

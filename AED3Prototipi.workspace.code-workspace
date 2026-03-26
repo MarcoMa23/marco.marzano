@@ -1,0 +1,29 @@
+{
+	"folders": [
+		{
+			"path": "../AED3"
+		},
+		{
+			"path": "../BeccariaAEDShared"
+		},
+		{
+			"path": "../Beccaria-ALM"
+		},
+		{
+			"path": "../BeccariaLibs"
+		},
+		{
+			"path": "../XLibrary2.Staging"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": ".github"
+		}
+	],
+	"settings": {
+	  "workbench.browser.enableChatTools": true,
+	  "chat.useCustomizationsInParentRepositories": true,
+	}
+}

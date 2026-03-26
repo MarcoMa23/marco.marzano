@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuova Trasmissione - Step 4: Associazione a Richiesta</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/aed3-prototype.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="margin:0; display:flex; flex-direction:column; height:100vh; background:var(--neutral-150);">
+
+  <!-- WIZARD HEADER -->
+  <div style="position:relative; background:white; border-bottom:1px solid var(--stroke-light);">
+    <div style="padding:1rem 1.5rem 0; text-align:center;">
+      <h2 class="wizard-title">Nuova trasmissione atti al seguito</h2>
+      <a class="wizard-annulla" href="01-elenco-trasmissioni.html">
+        <span class="material-icons" style="font-size:20px">cancel</span> Annulla
+      </a>
+    </div>
+    <div style="padding:0 1.5rem;">
+      <div class="wizard-progress"><div class="wizard-progress-bar" style="width:80%"></div></div>
+      <div class="wizard-step-counter">4 di 5</div>
+    </div>
+  </div>
+
+  <!-- FASCICOLO BANNER -->
+  <div class="wizard-fascicolo-banner">
+    <span class="wizard-fascicolo-banner-text">Fascicolo PM NOTI 2026/621234 BOLOGNA</span>
+    <span class="material-icons" style="color:var(--primary-base)">expand_more</span>
+  </div>
+
+  <!-- WIZARD BODY -->
+  <div class="wizard-body">
+    <div class="wizard-body-centered">
+
+      <h3 style="text-align:center; font-size:1.25rem; font-weight:700; color:var(--text-primary); margin-bottom:0.5rem;">
+        Associazione a richiesta
+      </h3>
+      <p style="text-align:center; font-size:0.875rem; color:var(--text-secondary); margin-bottom:2rem;">
+        Questo step è opzionale. Puoi associare la trasmissione a una richiesta già presente nel fascicolo.
+      </p>
+
+      <!-- SCELTA -->
+      <div style="max-width:600px; margin:0 auto;">
+        <div class="association-choice selected" onclick="selectChoice(this, 'no')">
+          <input type="radio" name="associazione" value="no" checked>
+          <div>
+            <div class="association-choice-label">No, non associare a nessuna richiesta</div>
+            <div class="association-choice-desc">La trasmissione non sarà collegata a una richiesta specifica.</div>
+          </div>
+        </div>
+
+        <div class="association-choice" onclick="selectChoice(this, 'si')">
+          <input type="radio" name="associazione" value="si">
+          <div>
+            <div class="association-choice-label">Sì, associa a una richiesta</div>
+            <div class="association-choice-desc">Mostra l'alberatura del fascicolo per selezionare la richiesta da collegare.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALBERATURA RICHIESTE (nascosta di default) -->
+      <div id="richiesteTree" style="display:none; margin-top:1.5rem;">
+        <h4 style="font-size:0.9375rem; font-weight:600; color:var(--text-primary); margin-bottom:0.75rem;">Seleziona la richiesta</h4>
+        <div class="tree-container">
+          <div class="tree-node tree-node-root">
+            <span class="material-icons tree-node-icon">folder_special</span>
+            <span class="tree-node-label" style="font-weight:600">PM NOTI 2026/621234 BOLOGNA</span>
+          </div>
+          <div class="tree-node tree-node-folder" style="padding-left:1.5rem">
+            <span class="material-icons" style="font-size:18px; color:var(--text-secondary)">expand_more</span>
+            <span class="material-icons tree-node-icon">source</span>
+            <span class="tree-node-label" style="font-weight:600">Contenuto del fascicolo PM</span>
+          </div>
+          <div class="tree-node tree-node-folder" style="padding-left:2.5rem">
+            <span class="material-icons" style="font-size:18px; color:var(--text-secondary)">expand_more</span>
+            <span class="material-icons tree-node-icon">folder_open</span>
+            <span class="tree-node-label" style="font-weight:600">FALDONE PRINCIPALE</span>
+          </div>
+
+          <!-- Solo richieste selezionabili -->
+          <div class="tree-node tree-node-document-nested" style="cursor:pointer; background:var(--primary-50);" onclick="selectRichiesta(this)">
+            <input type="radio" name="richiesta" checked style="accent-color:var(--primary-base); width:18px; height:18px;">
+            <span class="material-icons tree-node-icon" style="font-size:18px; color:var(--status-warning-primary)">assignment</span>
+            <span class="tree-node-label">
+              <strong>Richiesta di archiviazione noti</strong> - 408 c. 1, 411 c.p.p.<br>
+              <span style="font-size:0.75rem; color:var(--text-secondary)">25/03/2026 — Stato: Da trasmettere</span>
+            </span>
+          </div>
+
+          <div class="tree-node tree-node-document-nested" style="cursor:pointer;" onclick="selectRichiesta(this)">
+            <input type="radio" name="richiesta" style="accent-color:var(--primary-base); width:18px; height:18px;">
+            <span class="material-icons tree-node-icon" style="font-size:18px; color:var(--text-secondary); opacity:0.5">assignment</span>
+            <span class="tree-node-label" style="opacity:0.6">
+              <strong>Richiesta di rinvio a giudizio</strong> - 416 c.p.p.<br>
+              <span style="font-size:0.75rem; color:var(--text-secondary)">18/03/2026 — Stato: Completata</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WIZARD FOOTER -->
+  <div class="wizard-footer">
+    <button class="k-button k-button-md k-button-outline k-rounded-md" onclick="window.location.href='04-wizard-lettera.html'">
+      <span class="material-icons" style="font-size:18px; margin-right:4px">arrow_back</span> Indietro
+    </button>
+    <button class="k-button k-button-md k-button-solid k-button-solid-primary k-rounded-md" onclick="window.location.href='06-wizard-destinatario.html'">
+      Avanti <span class="material-icons" style="font-size:18px; margin-left:4px">arrow_forward</span>
+    </button>
+  </div>
+
+  <!-- PRESENTER BAR -->
+  <div class="presenter-bar">
+    <div class="presenter-bar-steps">
+      <a class="presenter-bar-step-item completed" href="01-elenco-trasmissioni.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Elenco</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item completed" href="02-wizard-ricerca-fascicolo.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Ricerca</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item completed" href="03-wizard-alberatura.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Selezione Atti</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item completed" href="04-wizard-lettera.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Lettera</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item active" href="#"><span class="presenter-bar-step-num">5</span> Associazione</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item" href="06-wizard-destinatario.html"><span class="presenter-bar-step-num">6</span> Destinatario</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item" href="07-elenco-post-invio.html"><span class="presenter-bar-step-num">7</span> Conferma</a>
+    </div>
+    <span class="presenter-bar-step">Step 5/7</span>
+    <span class="presenter-bar-note">Wizard Step 4 (opzionale): Associazione a richiesta. Selezionare "Sì" per mostrare l'alberatura e scegliere una richiesta, oppure "No" per saltare.</span>
+    <div class="presenter-bar-nav">
+      <a href="04-wizard-lettera.html">← Precedente</a>
+      <a href="06-wizard-destinatario.html" class="primary">Successivo →</a>
+    </div>
+  </div>
+
+  <style>
+    .presenter-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(0,0,0,0.88); color:white; padding:0.75rem 1.5rem; display:flex; align-items:center; gap:1.5rem; z-index:10000; font-size:0.875rem; }
+    .presenter-bar-steps { display:flex; align-items:center; gap:0; border-right:1px solid rgba(255,255,255,0.2); padding-right:1rem; margin-right:0.5rem; }
+    .presenter-bar-step-item { display:flex; align-items:center; gap:0.375rem; padding:0.25rem 0.5rem; font-size:0.75rem; font-weight:600; color:rgba(255,255,255,0.5); text-decoration:none; white-space:nowrap; }
+    .presenter-bar-step-item.active { color:#90caf9; } .presenter-bar-step-item.completed { color:#81c784; }
+    .presenter-bar-step-num { width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.6875rem; font-weight:700; border:2px solid currentColor; flex-shrink:0; }
+    .presenter-bar-step-item.active .presenter-bar-step-num { background:#90caf9; color:rgba(0,0,0,0.88); border-color:#90caf9; }
+    .presenter-bar-step-item.completed .presenter-bar-step-num { background:#81c784; color:rgba(0,0,0,0.88); border-color:#81c784; }
+    .presenter-bar-arrow { color:rgba(255,255,255,0.3); font-size:16px; margin:0 0.125rem; user-select:none; }
+    .presenter-bar-step { font-weight:700; color:#90caf9; white-space:nowrap; }
+    .presenter-bar-note { flex:1; line-height:1.4; }
+    .presenter-bar-nav { display:flex; gap:0.5rem; flex-shrink:0; }
+    .presenter-bar-nav a { padding:0.375rem 1rem; border-radius:4px; background:rgba(255,255,255,0.15); color:white; text-decoration:none; font-weight:600; font-size:0.8125rem; }
+    .presenter-bar-nav a:hover { background:rgba(255,255,255,0.3); } .presenter-bar-nav a.primary { background:var(--primary-500); }
+  </style>
+
+  <script>
+    function selectChoice(el, value) {
+      document.querySelectorAll('.association-choice').forEach(function(c) { c.classList.remove('selected'); c.querySelector('input').checked = false; });
+      el.classList.add('selected');
+      el.querySelector('input').checked = true;
+      document.getElementById('richiesteTree').style.display = value === 'si' ? 'block' : 'none';
+    }
+    function selectRichiesta(el) {
+      document.querySelectorAll('#richiesteTree .tree-node-document-nested').forEach(function(n) { n.style.background = ''; n.querySelector('input').checked = false; });
+      el.style.background = 'var(--primary-50)';
+      el.querySelector('input').checked = true;
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight') window.location.href = '06-wizard-destinatario.html';
+      if (e.key === 'ArrowLeft') window.location.href = '04-wizard-lettera.html';
+    });
+  </script>
+
+</body>
+</html>

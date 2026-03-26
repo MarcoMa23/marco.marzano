@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trasmissioni atti al seguito - Post Invio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/aed3-prototype.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="mud-layout">
+
+  <!-- HEADER -->
+  <header class="mud-appbar" role="banner">
+    <div class="mud-toolbar-appbar">
+      <div class="app-logo-area">
+        <img src="../../assets/images/logo_giustizia.svg" alt="Ministero della Giustizia">
+        <div class="app-logo-text">
+          <span class="ministry">Ministero della Giustizia</span>
+          <span class="app-name">Applicativo Processo Penale</span>
+        </div>
+      </div>
+      <div class="flex-grow-1"></div>
+      <button class="app-support-btn">
+        <span class="material-icons">help_outline</span> Supporto
+      </button>
+      <div class="app-user-area">
+        <div class="app-user-avatar">CR</div>
+        <div class="app-user-info">
+          <span class="user-name">CRISTIANO</span>
+          <span class="user-office">PROCURA DELLA REPUBBLICA PRESSO IL TRIBUNALE ORDINARIO</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mud-main-content">
+    <div class="mud-main-content-wrapper">
+
+      <!-- SIDEBAR -->
+      <div class="app-sidebar-column d-none d-lg-block">
+        <nav class="mud-navmenu">
+          <a class="mud-nav-item" href="#"><span class="material-icons">home</span> Homepage</a>
+          <a class="mud-nav-item" href="#"><span class="material-icons">search</span> Ricerca fascicoli</a>
+          <a class="mud-nav-item" href="#"><span class="material-icons">description</span> I tuoi atti</a>
+          <div class="mud-nav-group expanded">
+            <button class="mud-nav-item" onclick="this.closest('.mud-nav-group').classList.toggle('expanded')">
+              <span class="material-icons">send</span> Gestione Trasmissioni
+              <span class="material-icons" style="font-size:18px; margin-left:auto">expand_more</span>
+            </button>
+            <div class="mud-nav-group-items">
+              <a class="mud-nav-item active menu-highlight" href="07-elenco-post-invio.html">
+                <span class="material-icons" style="font-size:18px">arrow_forward</span> Trasmissioni atti al seguito
+              </a>
+              <a class="mud-nav-item" href="#">
+                <span class="material-icons" style="font-size:18px">folder_shared</span> Trasmissioni atti o fascicolo
+              </a>
+              <a class="mud-nav-item" href="#">
+                <span class="material-icons" style="font-size:18px">mail</span> Trasmissioni documenti per posta
+              </a>
+            </div>
+          </div>
+          <a class="mud-nav-item" href="#"><span class="material-icons">calendar_today</span> Calendario udienze</a>
+        </nav>
+        <button class="sidebar-reduce-btn">
+          <span class="material-icons" style="font-size: 18px;">chevron_left</span> Riduci Menu
+        </button>
+      </div>
+
+      <!-- PAGE CONTENT -->
+      <main class="page-layout-main">
+        <div class="page-layout-main-operative">
+
+          <!-- NOTIFICA SUCCESSO -->
+          <div style="background:#e8f5e9; border:1px solid #81c784; border-radius:0.5rem; padding:1rem 1.5rem; margin:1rem 1.5rem; display:flex; align-items:center; gap:0.75rem;">
+            <span class="material-icons" style="color:var(--status-success-primary); font-size:24px">check_circle</span>
+            <div>
+              <div style="font-weight:600; color:var(--text-primary)">Trasmissione inviata con successo!</div>
+              <div style="font-size:0.8125rem; color:var(--text-secondary)">La trasmissione per il fascicolo PM NOTI 2026/621234 BOLOGNA è stata inviata a Tribunale Ordinario di Bologna.</div>
+            </div>
+            <button style="margin-left:auto; background:none; border:none; cursor:pointer;" onclick="this.closest('div[style]').style.display='none'">
+              <span class="material-icons" style="color:var(--text-secondary)">close</span>
+            </button>
+          </div>
+
+          <!-- BREADCRUMB -->
+          <nav class="mud-breadcrumbs" style="padding: 0.5rem 1.5rem;">
+            <ul>
+              <li class="mud-breadcrumb-item"><a href="#">Homepage</a></li>
+              <li class="mud-breadcrumb-separator">/</li>
+              <li class="mud-breadcrumb-item"><a href="#">Gestione Trasmissioni</a></li>
+              <li class="mud-breadcrumb-separator">/</li>
+              <li class="mud-breadcrumb-item" style="color: var(--text-primary); font-weight: 600;">Trasmissioni atti al seguito</li>
+            </ul>
+            <span style="color: var(--text-secondary); font-size: 0.75rem;">Dati aggiornati al 26/03/2026 alle 15:35</span>
+          </nav>
+
+          <!-- TITOLO + AZIONI -->
+          <div class="d-flex align-items-center justify-content-between r-px-24 r-py-16">
+            <div>
+              <h1 class="r-typo-h4 r-m-0">Trasmissioni atti al seguito</h1>
+              <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0.25rem 0 0;">Gestisci le trasmissioni di atti al seguito di una richiesta verso altri uffici giudiziari.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="k-button k-button-md k-button-solid k-button-solid-primary k-rounded-md" onclick="window.location.href='02-wizard-ricerca-fascicolo.html'">
+                <span class="material-icons" style="font-size:18px; margin-right:4px">add</span>Nuova trasmissione
+              </button>
+            </div>
+          </div>
+
+          <!-- CONTENUTO -->
+          <div class="page-container h-100 v-scroll r-px-24">
+
+            <!-- GRIGLIA con la NUOVA riga evidenziata -->
+            <div class="k-grid" style="border: 1px solid var(--stroke-light); border-radius: 0.25rem; overflow: hidden;">
+              <table class="k-grid-table" style="width:100%">
+                <thead class="k-grid-header">
+                  <tr>
+                    <th style="width:25%">Fascicolo<br><span style="font-size:0.7rem;font-weight:400;color:var(--text-secondary)">Data creazione</span></th>
+                    <th style="width:15%">Indagati</th>
+                    <th style="width:15%">Destinatario</th>
+                    <th style="width:12%">Stato</th>
+                    <th style="width:12%">Data invio</th>
+                    <th style="width:10%">Atti</th>
+                    <th style="width:11%">Azioni</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- NUOVA RIGA - EVIDENZIATA -->
+                  <tr style="background:var(--primary-50); border-left:4px solid var(--primary-base);">
+                    <td>
+                      <div style="font-weight:700; color:var(--primary-base)">PM NOTI 2026/621234 BOLOGNA</div>
+                      <div style="font-size:0.8125rem; color:var(--text-secondary)">26/03/2026</div>
+                    </td>
+                    <td style="font-weight:600">COLOMBO MARCO</td>
+                    <td style="font-size:0.8125rem; font-weight:600">Tribunale Ordinario<br>Bologna</td>
+                    <td><span class="badge-stato badge-stato-inviata"><span class="material-icons" style="font-size:14px">check_circle</span> Inviata</span></td>
+                    <td style="font-weight:600">26/03/2026</td>
+                    <td style="text-align:center; font-weight:600">3</td>
+                    <td>
+                      <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base); font-weight:600">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                    </td>
+                  </tr>
+                  <!-- RIGHE ESISTENTI -->
+                  <tr>
+                    <td>
+                      <div style="font-weight:600; color:var(--text-primary)">PM NOTI 2026/621150 BOLOGNA</div>
+                      <div style="font-size:0.8125rem; color:var(--text-secondary)">20/03/2026</div>
+                    </td>
+                    <td>ROSSI MARIO</td>
+                    <td style="font-size:0.8125rem">GIP/GUP<br>Tribunale Ordinario Bologna</td>
+                    <td><span class="badge-stato badge-stato-inviata"><span class="material-icons" style="font-size:14px">check_circle</span> Inviata</span></td>
+                    <td>22/03/2026</td>
+                    <td style="text-align:center">3</td>
+                    <td>
+                      <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base); font-weight:600">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:600; color:var(--text-primary)">PM NOTI 2025/620654 BOLOGNA</div>
+                      <div style="font-size:0.8125rem; color:var(--text-secondary)">05/03/2026</div>
+                    </td>
+                    <td>NERI GIUSEPPE</td>
+                    <td style="font-size:0.8125rem">GIP/GUP<br>Tribunale Ordinario Bologna</td>
+                    <td><span class="badge-stato badge-stato-rifiutata"><span class="material-icons" style="font-size:14px">cancel</span> Rifiutata</span></td>
+                    <td>08/03/2026</td>
+                    <td style="text-align:center">4</td>
+                    <td>
+                      <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base); font-weight:600">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:600; color:var(--text-primary)">PM NOTI 2025/620432 BOLOGNA</div>
+                      <div style="font-size:0.8125rem; color:var(--text-secondary)">28/02/2026</div>
+                    </td>
+                    <td>ROMANO FRANCESCA</td>
+                    <td style="font-size:0.8125rem">GIP/GUP<br>Tribunale Ordinario Bologna</td>
+                    <td><span class="badge-stato badge-stato-inviata"><span class="material-icons" style="font-size:14px">check_circle</span> Inviata</span></td>
+                    <td>01/03/2026</td>
+                    <td style="text-align:center">7</td>
+                    <td>
+                      <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base); font-weight:600">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="k-pager" style="border-top: 1px solid var(--stroke-light); padding: 0.5rem 1rem; display:flex; align-items:center; justify-content:space-between;">
+                <div class="d-flex align-items-center gap-2">
+                  <button class="k-button k-button-flat k-button-sm" disabled><span class="material-icons">first_page</span></button>
+                  <button class="k-button k-button-flat k-button-sm" disabled><span class="material-icons">chevron_left</span></button>
+                  <span class="k-pager-numbers"><span class="k-button k-pager-number k-selected" style="background:var(--primary-base); color:white; border-radius:4px; padding:2px 8px">1</span></span>
+                  <button class="k-button k-button-flat k-button-sm" disabled><span class="material-icons">chevron_right</span></button>
+                  <button class="k-button k-button-flat k-button-sm" disabled><span class="material-icons">last_page</span></button>
+                </div>
+                <span style="font-size:0.8125rem; color:var(--text-secondary)">1 - 4 di 4</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="r-bg-dark-blue-03" style="padding: 1.5rem 2rem; margin-top: auto;">
+    <div class="d-flex align-items-center gap-3" style="color: white;">
+      <img src="../../assets/images/logo_giustizia.svg" alt="Ministero della Giustizia" style="width: 36px; height: 40px; flex-shrink: 0;">
+      <div>
+        <div style="font-size: 0.8125rem; font-weight: 600;">Ministero della Giustizia</div>
+        <div style="font-size: 0.9375rem; font-weight: 700;">Applicativo Processo Penale</div>
+      </div>
+    </div>
+    <div style="color: rgba(255,255,255,0.6); font-size: 0.75rem; margin-top: 1rem;">
+      Versione dell'applicativo: 4.2.0
+    </div>
+  </footer>
+
+</div>
+
+<!-- PRESENTER BAR -->
+<div class="presenter-bar">
+  <div class="presenter-bar-steps">
+    <a class="presenter-bar-step-item completed" href="01-elenco-trasmissioni.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Elenco</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="02-wizard-ricerca-fascicolo.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Ricerca</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="03-wizard-alberatura.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Selezione Atti</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="04-wizard-lettera.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Lettera</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="05-wizard-associazione.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Associazione</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="06-wizard-destinatario.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Destinatario</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item active" href="#"><span class="presenter-bar-step-num">7</span> Conferma</a>
+  </div>
+  <span class="presenter-bar-step">Step 7/7</span>
+  <span class="presenter-bar-note">Flusso completato! L'utente torna all'elenco e vede la nuova trasmissione #621234 con stato "Inviata" evidenziata in alto.</span>
+  <div class="presenter-bar-nav">
+    <a href="06-wizard-destinatario.html">← Precedente</a>
+    <a href="01-elenco-trasmissioni.html" class="primary">Ricomincia →</a>
+  </div>
+</div>
+
+<style>
+  .presenter-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(0,0,0,0.88); color:white; padding:0.75rem 1.5rem; display:flex; align-items:center; gap:1.5rem; z-index:10000; font-size:0.875rem; }
+  .presenter-bar-steps { display:flex; align-items:center; gap:0; border-right:1px solid rgba(255,255,255,0.2); padding-right:1rem; margin-right:0.5rem; }
+  .presenter-bar-step-item { display:flex; align-items:center; gap:0.375rem; padding:0.25rem 0.5rem; font-size:0.75rem; font-weight:600; color:rgba(255,255,255,0.5); text-decoration:none; white-space:nowrap; }
+  .presenter-bar-step-item.active { color:#90caf9; } .presenter-bar-step-item.completed { color:#81c784; }
+  .presenter-bar-step-num { width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.6875rem; font-weight:700; border:2px solid currentColor; flex-shrink:0; }
+  .presenter-bar-step-item.active .presenter-bar-step-num { background:#90caf9; color:rgba(0,0,0,0.88); border-color:#90caf9; }
+  .presenter-bar-step-item.completed .presenter-bar-step-num { background:#81c784; color:rgba(0,0,0,0.88); border-color:#81c784; }
+  .presenter-bar-arrow { color:rgba(255,255,255,0.3); font-size:16px; margin:0 0.125rem; user-select:none; }
+  .presenter-bar-step { font-weight:700; color:#90caf9; white-space:nowrap; }
+  .presenter-bar-note { flex:1; line-height:1.4; }
+  .presenter-bar-nav { display:flex; gap:0.5rem; flex-shrink:0; }
+  .presenter-bar-nav a { padding:0.375rem 1rem; border-radius:4px; background:rgba(255,255,255,0.15); color:white; text-decoration:none; font-weight:600; font-size:0.8125rem; }
+  .presenter-bar-nav a:hover { background:rgba(255,255,255,0.3); } .presenter-bar-nav a.primary { background:var(--primary-500); }
+  .proto-callout { position:relative; }
+  .proto-callout::after { content:attr(data-callout); position:absolute; top:-8px; right:-8px; background:#ff6f00; color:white; font-size:0.625rem; font-weight:700; padding:1px 6px; border-radius:8px; white-space:nowrap; z-index:100; pointer-events:none; }
+</style>
+
+<script>
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') window.location.href = '06-wizard-destinatario.html';
+    if (e.key === 'ArrowRight') window.location.href = '01-elenco-trasmissioni.html';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuova Trasmissione - Step 5: Destinatario</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/aed3-prototype.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="margin:0; display:flex; flex-direction:column; height:100vh; background:var(--neutral-150);">
+
+  <!-- WIZARD HEADER -->
+  <div style="position:relative; background:white; border-bottom:1px solid var(--stroke-light);">
+    <div style="padding:1rem 1.5rem 0; text-align:center;">
+      <h2 class="wizard-title">Nuova trasmissione atti al seguito</h2>
+      <a class="wizard-annulla" href="01-elenco-trasmissioni.html">
+        <span class="material-icons" style="font-size:20px">cancel</span> Annulla
+      </a>
+    </div>
+    <div style="padding:0 1.5rem;">
+      <div class="wizard-progress"><div class="wizard-progress-bar" style="width:100%"></div></div>
+      <div class="wizard-step-counter">5 di 5</div>
+    </div>
+  </div>
+
+  <!-- FASCICOLO BANNER -->
+  <div class="wizard-fascicolo-banner">
+    <span class="wizard-fascicolo-banner-text">Fascicolo PM NOTI 2026/621234 BOLOGNA</span>
+    <span class="material-icons" style="color:var(--primary-base)">expand_more</span>
+  </div>
+
+  <!-- WIZARD BODY -->
+  <div class="wizard-body">
+    <div class="wizard-body-centered">
+
+      <h3 style="text-align:center; font-size:1.25rem; font-weight:700; color:var(--text-primary); margin-bottom:0.5rem;">
+        Destinatario
+      </h3>
+      <p style="text-align:center; font-size:0.875rem; color:var(--text-secondary); margin-bottom:2rem;">
+        Indica l'ufficio giudiziario destinatario della trasmissione.
+      </p>
+
+      <!-- FORM DESTINATARIO -->
+      <div class="form-section">
+        <h4 class="form-section-title">
+          <span class="material-icons" style="font-size:20px; vertical-align:middle; margin-right:8px; color:var(--primary-base)">business</span>
+          Dati ufficio destinatario
+        </h4>
+        <div class="form-grid">
+          <!-- Distretto -->
+          <div class="k-form-field" style="display:flex; flex-direction:column">
+            <label class="k-label" style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:4px">Distretto*</label>
+            <span class="k-combobox k-input k-input-outline k-input-md k-rounded-md" style="width:100%">
+              <input type="text" class="k-input-inner" value="Bologna" id="distretto">
+              <button class="k-input-button k-button"><span class="k-icon k-i-arrow-s"></span></button>
+            </span>
+          </div>
+          <!-- Tipologia -->
+          <div class="k-form-field" style="display:flex; flex-direction:column">
+            <label class="k-label" style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:4px">Tipologia*</label>
+            <span class="k-combobox k-input k-input-outline k-input-md k-rounded-md" style="width:100%">
+              <input type="text" class="k-input-inner" value="Tribunale Ordinario" id="tipologia">
+              <button class="k-input-button k-button"><span class="k-icon k-i-arrow-s"></span></button>
+            </span>
+          </div>
+          <!-- Sede -->
+          <div class="k-form-field" style="display:flex; flex-direction:column">
+            <label class="k-label" style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:4px">Sede*</label>
+            <span class="k-combobox k-input k-input-outline k-input-md k-rounded-md" style="width:100%">
+              <input type="text" class="k-input-inner" value="Bologna" id="sede">
+              <button class="k-input-button k-button"><span class="k-icon k-i-arrow-s"></span></button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIEPILOGO -->
+      <div class="form-section" style="background:var(--neutral-100);">
+        <h4 class="form-section-title">
+          <span class="material-icons" style="font-size:20px; vertical-align:middle; margin-right:8px; color:var(--primary-base)">summarize</span>
+          Riepilogo trasmissione
+        </h4>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:2px">Fascicolo</div>
+            <div style="font-size:0.875rem; font-weight:600; color:var(--text-primary)">PM NOTI 2026/621234 BOLOGNA</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:2px">Indagato</div>
+            <div style="font-size:0.875rem; font-weight:600; color:var(--text-primary)">COLOMBO MARCO</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:2px">Atti selezionati</div>
+            <div style="font-size:0.875rem; font-weight:600; color:var(--text-primary)">3 documenti</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:2px">Lettera di accompagno</div>
+            <div style="font-size:0.875rem; font-weight:600; color:var(--status-success-primary)">
+              <span class="material-icons" style="font-size:16px; vertical-align:middle">check_circle</span> Generata
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:2px">Associazione a richiesta</div>
+            <div style="font-size:0.875rem; font-weight:600; color:var(--text-primary)">Non associata</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:2px">Destinatario</div>
+            <div style="font-size:0.875rem; font-weight:600; color:var(--text-primary)">Tribunale Ordinario di Bologna</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WIZARD FOOTER -->
+  <div class="wizard-footer">
+    <button class="k-button k-button-md k-button-outline k-rounded-md" onclick="window.location.href='05-wizard-associazione.html'">
+      <span class="material-icons" style="font-size:18px; margin-right:4px">arrow_back</span> Indietro
+    </button>
+    <button class="k-button k-button-md k-button-solid k-button-solid-primary k-rounded-md" onclick="window.location.href='07-elenco-post-invio.html'" style="padding-left:2rem; padding-right:2rem;">
+      <span class="material-icons" style="font-size:18px; margin-right:4px">send</span> Invia trasmissione
+    </button>
+  </div>
+
+  <!-- PRESENTER BAR -->
+  <div class="presenter-bar">
+    <div class="presenter-bar-steps">
+      <a class="presenter-bar-step-item completed" href="01-elenco-trasmissioni.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Elenco</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item completed" href="02-wizard-ricerca-fascicolo.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Ricerca</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item completed" href="03-wizard-alberatura.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Selezione Atti</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item completed" href="04-wizard-lettera.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Lettera</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item completed" href="05-wizard-associazione.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Associazione</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item active" href="#"><span class="presenter-bar-step-num">6</span> Destinatario</a>
+      <span class="material-icons presenter-bar-arrow">chevron_right</span>
+      <a class="presenter-bar-step-item" href="07-elenco-post-invio.html"><span class="presenter-bar-step-num">7</span> Conferma</a>
+    </div>
+    <span class="presenter-bar-step">Step 6/7</span>
+    <span class="presenter-bar-note">Wizard Step 5: Selezionare Distretto, Tipologia e Sede del destinatario. Verificare il riepilogo e cliccare "Invia trasmissione".</span>
+    <div class="presenter-bar-nav">
+      <a href="05-wizard-associazione.html">← Precedente</a>
+      <a href="07-elenco-post-invio.html" class="primary">Successivo →</a>
+    </div>
+  </div>
+
+  <style>
+    .presenter-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(0,0,0,0.88); color:white; padding:0.75rem 1.5rem; display:flex; align-items:center; gap:1.5rem; z-index:10000; font-size:0.875rem; }
+    .presenter-bar-steps { display:flex; align-items:center; gap:0; border-right:1px solid rgba(255,255,255,0.2); padding-right:1rem; margin-right:0.5rem; }
+    .presenter-bar-step-item { display:flex; align-items:center; gap:0.375rem; padding:0.25rem 0.5rem; font-size:0.75rem; font-weight:600; color:rgba(255,255,255,0.5); text-decoration:none; white-space:nowrap; }
+    .presenter-bar-step-item.active { color:#90caf9; } .presenter-bar-step-item.completed { color:#81c784; }
+    .presenter-bar-step-num { width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.6875rem; font-weight:700; border:2px solid currentColor; flex-shrink:0; }
+    .presenter-bar-step-item.active .presenter-bar-step-num { background:#90caf9; color:rgba(0,0,0,0.88); border-color:#90caf9; }
+    .presenter-bar-step-item.completed .presenter-bar-step-num { background:#81c784; color:rgba(0,0,0,0.88); border-color:#81c784; }
+    .presenter-bar-arrow { color:rgba(255,255,255,0.3); font-size:16px; margin:0 0.125rem; user-select:none; }
+    .presenter-bar-step { font-weight:700; color:#90caf9; white-space:nowrap; }
+    .presenter-bar-note { flex:1; line-height:1.4; }
+    .presenter-bar-nav { display:flex; gap:0.5rem; flex-shrink:0; }
+    .presenter-bar-nav a { padding:0.375rem 1rem; border-radius:4px; background:rgba(255,255,255,0.15); color:white; text-decoration:none; font-weight:600; font-size:0.8125rem; }
+    .presenter-bar-nav a:hover { background:rgba(255,255,255,0.3); } .presenter-bar-nav a.primary { background:var(--primary-500); }
+  </style>
+
+  <script>
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight') window.location.href = '07-elenco-post-invio.html';
+      if (e.key === 'ArrowLeft') window.location.href = '05-wizard-associazione.html';
+    });
+  </script>
+
+</body>
+</html>

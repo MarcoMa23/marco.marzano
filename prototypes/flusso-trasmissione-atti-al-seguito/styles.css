@@ -1,0 +1,285 @@
+/*
+ * Stili specifici per il prototipo "Trasmissione Atti al Seguito"
+ * Catturati e adattati dalla piattaforma AED3 live il 26/03/2026.
+ */
+
+/* ========== WIZARD LAYOUT ========== */
+.wizard-header {
+  text-align: center;
+  padding: 1rem 1.5rem 0.5rem;
+  border-bottom: 1px solid var(--stroke-light);
+  background: white;
+}
+.wizard-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+.wizard-progress {
+  height: 6px;
+  background: var(--primary-100);
+  border-radius: 3px;
+  margin: 0.75rem 0 0.25rem;
+  overflow: hidden;
+}
+.wizard-progress-bar {
+  height: 100%;
+  background: var(--primary-base);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+.wizard-step-counter {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  text-align: right;
+  margin-bottom: 0.25rem;
+}
+.wizard-annulla {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--primary-base);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  background: none;
+  border: none;
+}
+.wizard-annulla:hover { text-decoration: underline; }
+
+.wizard-fascicolo-banner {
+  background: var(--primary-50);
+  border-bottom: 2px solid var(--primary-base);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.wizard-fascicolo-banner-text {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--primary-base);
+}
+
+.wizard-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 3rem;
+}
+.wizard-body-centered {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.wizard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--stroke-light);
+  background: white;
+}
+
+/* ========== ELENCO TRASMISSIONI ========== */
+.badge-stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-stato-bozza {
+  background: var(--graph-color-yellow-20);
+  color: var(--graph-color-yellow-500);
+}
+.badge-stato-inviata {
+  background: #e8f5e9;
+  color: var(--status-success-primary);
+}
+.badge-stato-datrasmettere {
+  background: var(--primary-50);
+  color: var(--primary-base);
+}
+.badge-stato-rifiutata {
+  background: #fce4ec;
+  color: var(--status-alert-primary);
+}
+
+/* ========== ALBERATURA FASCICOLO ========== */
+.tree-container {
+  border: 1px solid var(--stroke-light);
+  border-radius: 0.5rem;
+  background: white;
+  overflow: hidden;
+}
+.tree-node {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--stroke-light);
+  gap: 0.5rem;
+  cursor: default;
+}
+.tree-node:last-child { border-bottom: none; }
+.tree-node-root {
+  background: var(--neutral-100);
+  font-weight: 600;
+}
+.tree-node-folder {
+  background: var(--neutral-50);
+}
+.tree-node-document {
+  padding-left: 2.5rem;
+}
+.tree-node-document-nested {
+  padding-left: 4rem;
+}
+.tree-node-icon {
+  color: var(--primary-base);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.tree-node-label {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+.tree-node-count {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+.tree-node-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.5rem;
+}
+.tree-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-base);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ========== EDITOR LETTERA ========== */
+.letter-editor-container {
+  display: flex;
+  gap: 1.5rem;
+}
+.letter-editor-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.letter-editor-main {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--stroke-light);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.letter-editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: var(--neutral-100);
+  border-bottom: 1px solid var(--stroke-light);
+}
+.letter-editor-toolbar button {
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.letter-editor-toolbar button:hover {
+  background: var(--primary-50);
+  color: var(--primary-base);
+}
+.letter-editor-content {
+  padding: 2rem;
+  min-height: 400px;
+  font-family: 'Times New Roman', serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+/* ========== FORM DESTINATARIO ========== */
+.form-section {
+  background: white;
+  border: 1px solid var(--stroke-light);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.form-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--stroke-light);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ========== STEP ASSOCIAZIONE RICHIESTA ========== */
+.association-choice {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--stroke-light);
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.association-choice:hover {
+  border-color: var(--primary-base);
+  background: var(--primary-50);
+}
+.association-choice.selected {
+  border-color: var(--primary-base);
+  background: var(--primary-50);
+}
+.association-choice input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-base);
+}
+.association-choice-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.association-choice-desc {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* ========== MENU GESTIONE TRASMISSIONI ========== */
+.menu-highlight {
+  background: var(--primary-50) !important;
+  border-left: 3px solid var(--primary-base);
+}
