@@ -42,7 +42,9 @@ Tools disponibili: `click_element`, `drag_element`, `navigate_page`, `read_page`
 | [instructions/css-design-tokens.instructions.md](.github/instructions/css-design-tokens.instructions.md) | Variabili CSS, palette colori, tipografia, utility classes `r-*` |
 | [instructions/layout-patterns.instructions.md](.github/instructions/layout-patterns.instructions.md) | Pattern di layout pagina con template HTML |
 | [instructions/component-mapping.instructions.md](.github/instructions/component-mapping.instructions.md) | Mappatura bidirezionale Blazor Component ↔ HTML per prototipi |
-| [instructions/prototyping-guidelines.instructions.md](.github/instructions/prototyping-guidelines.instructions.md) | Linee guida operative per la generazione prototipi || [instructions/login-portale.instructions.md](.github/instructions/login-portale.instructions.md) | URL portale, utenze e profili disponibili per l'accesso |
+| [instructions/prototyping-guidelines.instructions.md](.github/instructions/prototyping-guidelines.instructions.md) | Linee guida operative per la generazione prototipi |
+| [instructions/login-portale.instructions.md](.github/instructions/login-portale.instructions.md) | URL portale, utenze e profili disponibili per l'accesso |
+| [instructions/navigation-sitemap.instructions.md](.github/instructions/navigation-sitemap.instructions.md) | Regole sitemap flat URL ↔ componente ↔ titolo (source of truth: `sitemap.json`, priorita ai `PageDirective` nei page components) |
 ### Prompts (Flussi guidati)
 | File | Quando usarlo |
 |------|---------------|
@@ -50,6 +52,7 @@ Tools disponibili: `click_element`, `drag_element`, `navigate_page`, `read_page`
 | [prompts/generate-prototype.prompt.md](.github/prompts/generate-prototype.prompt.md) | Generare un nuovo prototipo HTML da una descrizione |
 | [prompts/convert-to-blazor.prompt.md](.github/prompts/convert-to-blazor.prompt.md) | Convertire un prototipo HTML in scaffolding Blazor |
 | [prompts/refine-prototype.prompt.md](.github/prompts/refine-prototype.prompt.md) | Modificare un prototipo esistente |
+| [prompts/update-sitemap.prompt.md](.github/prompts/update-sitemap.prompt.md) | Aggiornare periodicamente `sitemap.json` estraendo route/titoli dal codice AED3 |
 
 ### Agents
 | File | Funzione |

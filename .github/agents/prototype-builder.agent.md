@@ -114,20 +114,22 @@ Dopo la conferma, procedi con **FASE 3 — GENERA** applicando le modifiche ai f
 Aiuta l'utente a catturare la pagina AED3 di partenza usando il browser integrato.
 
 1. **Leggi le informazioni di accesso** da [login-portale.instructions.md](instructions/login-portale.instructions.md) per conoscere URL, utenze e profili disponibili
-2. Chiedi all'utente quale **ambiente** usare (proponi quelli disponibili nelle istruzioni)
-3. Se il browser non è aperto, usa `#tool:open_browser_page` per aprirlo
-4. l'utente NON E' MAI loggato, guidalo nel login usando le utenze e profili documentati nelle istruzioni:
+2. Prima di navigare, consulta `sitemap.json` (flat) e ricava la pagina target da URL/titolo/componente.
+3. Quando devi validare la route, considera come fonte primaria i `PageDirective` dentro i componenti in `AED3.Client.Components/Pages/**`.
+4. Chiedi all'utente quale **ambiente** usare (proponi quelli disponibili nelle istruzioni)
+5. Se il browser non è aperto, usa `#tool:open_browser_page` per aprirlo
+6. l'utente NON E' MAI loggato, guidalo nel login usando le utenze e profili documentati nelle istruzioni:
    - Naviga alla URL dell'ambiente scelto con `#tool:navigate_page`
    - Usa `#tool:screenshot_page` per mostrare lo stato
    - Proponi all'utente le **utenze disponibili** (dalla tabella nelle istruzioni)
    - Guida l'utente nelle operazioni di login (inserimento credenziali, click pulsanti)
    - Se richiesto, proponi i **profili disponibili** (dalla tabella nelle istruzioni)
    - **Dopo ogni navigazione/ricaricamento**, avvisa l'utente: _"Verifica se è comparsa la popup di selezione profilo. Se sì, seleziona il profilo corretto prima di proseguire."_
-5. Chiedi all'utente la URL della pagina AED3 da cui partire (o naviga direttamente se già indicata)
-6. Naviga alla pagina target con `#tool:navigate_page`
-5. Cattura con `#tool:screenshot_page` + `#tool:read_page`, attenzione deve essere fatto uno zoomout per visualizzare la pagina in modalità dekstop con risoluzione minima di 1400x768. Se la pagina è molto lunga, cattura più screenshot per coprire tutta la lunghezza.
-6. Estrai stili computati con `#tool:run_playwright_code`
-7. Analizza il DOM e identifica componenti AED3, layout, classi CSS, dati
+7. Chiedi all'utente la URL della pagina AED3 da cui partire (o naviga direttamente se già indicata)
+8. Naviga alla pagina target con `#tool:navigate_page`
+9. Cattura con `#tool:screenshot_page` + `#tool:read_page`, attenzione deve essere fatto uno zoomout per visualizzare la pagina in modalità dekstop con risoluzione minima di 1400x768. Se la pagina è molto lunga, cattura più screenshot per coprire tutta la lunghezza.
+10. Estrai stili computati con `#tool:run_playwright_code`
+11. Analizza il DOM e identifica componenti AED3, layout, classi CSS, dati
 
 **Output**: un report strutturato con la descrizione della pagina scansionata.
 
@@ -233,6 +235,7 @@ Genera o aggiorna il prototipo HTML. Il comportamento si adatta alla modalità:
    - [ui-kit-components.instructions.md](instructions/ui-kit-components.instructions.md)
    - [css-design-tokens.instructions.md](instructions/css-design-tokens.instructions.md)
    - [layout-patterns.instructions.md](instructions/layout-patterns.instructions.md)
+   - [navigation-sitemap.instructions.md](instructions/navigation-sitemap.instructions.md)
    - [prototyping-guidelines.instructions.md](instructions/prototyping-guidelines.instructions.md) — **leggere in particolare le sezioni 7 e 8 per workflow e presentazione**
 
 2. **In modalità CREAZIONE**: crea la cartella `prototypes/[nome-prototipo]/`
@@ -251,7 +254,7 @@ Genera o aggiorna il prototipo HTML. Il comportamento si adatta alla modalità:
    - Se nella FASE 1B sono state catturate pagine di riferimento per questo step, **usare il layout e i componenti catturati come base**, applicando le modifiche richieste
    - **In modalità MODIFICA**: usa `proto-callout` per evidenziare visivamente gli elementi nuovi o modificati rispetto alla versione precedente
 
-5. **Per workflow multi-pagina** (seguire le regole della sezione 7 delle prototyping-guidelines):
+6. **Per workflow multi-pagina** (seguire le regole della sezione 7 delle prototyping-guidelines):
    - Nominare i file con prefisso numerico: `01-elenco.html`, `02-dettaglio.html`, ...
    - Includere la **workflow navigation bar** in ogni pagina, con step corrente evidenziato
    - Collegare i pulsanti di azione alle pagine successive (non `#`)
@@ -268,6 +271,10 @@ Genera o aggiorna il prototipo HTML. Il comportamento si adatta alla modalità:
    - **Mappa del flusso**: elenco pagine con descrizione e azioni di transizione
    - Componenti Blazor equivalenti
    - **Script di presentazione** (per workflow): contesto iniziale, cosa mostrare/cliccare per ogni step, punti di discussione
+
+8. Usa `sitemap.json` come riferimento URL → componente → titolo durante la generazione della navigazione del prototipo.
+   - La sitemap e flat: non introdurre gerarchie se non richieste.
+   - Se trovi mismatch tra wrapper `AEDPageRoutes` e pagina concreta, privilegia il `PageDirective` nel page component.
 
 ### FASE 4 — VERIFICA ✅
 

@@ -1,0 +1,2064 @@
+﻿{
+    "meta":  {
+                 "version":  "0.1.0",
+                 "mode":  "flat",
+                 "sourcePriority":  [
+                                        "Pages/**/*.razor.cs::PageDirective",
+                                        "Pages/**/*.razor::@page|[Route]",
+                                        "Base/AEDPageRoutes.cs"
+                                    ],
+                 "lastUpdated":  "2026-03-26"
+             },
+    "pages":  [
+                  {
+                      "id":  "fascicolo-dettaglio",
+                      "title":  "Dettaglio fascicolo",
+                      "section":  "Fascicolo",
+                      "type":  "detail",
+                      "component":  "DettaglioFascicoloPage",
+                      "componentPath":  "Pages/Fascicolo/DettaglioFascicoloPage.razor",
+                      "routeSource":  "Pages/Fascicolo/DettaglioFascicoloPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/dettagliofascicolo/{SessionId}/data/{IdProced}/{CodSedeCompetenza}/{ReadOnly:bool}/{CurrentTab:int}",
+                                          "/dettagliofascicolo/{SessionId}/data/{IdProced}/{CodSedeCompetenza}/{ReadOnly:bool}/{IdImpugnazione}"
+                                      ],
+                      "urlSimplified":  "/dettagliofascicolo",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "fascicolo",
+                                   "dettaglio"
+                               ]
+                  },
+                  {
+                      "id":  "riesame-elenco-richieste",
+                      "title":  "Elenco richieste riesame",
+                      "section":  "Riesame",
+                      "type":  "list",
+                      "component":  "ElencoRichiesteRiesamePage",
+                      "componentPath":  "Pages/Riesame/ElencoRichiesteRiesamePage.razor",
+                      "routeSource":  "Pages/Riesame/ElencoRichiesteRiesamePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencorichiesteriesame",
+                                          "/elencorichiesteriesame/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencorichiesteriesame",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "riesame",
+                                   "richieste",
+                                   "elenco"
+                               ]
+                  },
+                  {
+                      "id":  "riesame-iscrivi-impugnazione",
+                      "title":  "Iscrivi impugnazione",
+                      "section":  "Riesame",
+                      "type":  "form",
+                      "component":  "IscriviImpugnazionePage",
+                      "componentPath":  "Pages/Riesame/IscriviImpugnazionePage.razor",
+                      "routeSource":  "Pages/Riesame/IscriviImpugnazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/iscriviimpugnazione/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/iscriviimpugnazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "riesame",
+                                   "iscrizione",
+                                   "impugnazione"
+                               ]
+                  },
+                  {
+                      "id":  "riesame-iscrivi-impugnazione-pm",
+                      "title":  "Iscrivi impugnazione PM",
+                      "section":  "Riesame",
+                      "type":  "form",
+                      "component":  "IscriviImpugnazionePMPage",
+                      "componentPath":  "Pages/Riesame/IscriviImpugnazionePMPage.razor",
+                      "routeSource":  "Pages/Riesame/IscriviImpugnazionePMPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/iscriviimpugnazionepm/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/iscriviimpugnazionepm",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "riesame",
+                                   "iscrizione",
+                                   "pm"
+                               ]
+                  },
+                  {
+                      "id":  "riesame-iscrivi-nuova-impugnazione",
+                      "title":  "Iscrivi nuova impugnazione",
+                      "section":  "Riesame",
+                      "type":  "form",
+                      "component":  "IscriviNuovaImpugnazionePage",
+                      "componentPath":  "Pages/Riesame/IscriviNuovaImpugnazione/IscriviNuovaImpugnazionePage.razor",
+                      "routeSource":  "Pages/Riesame/IscriviNuovaImpugnazione/IscriviNuovaImpugnazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/IscriviNuovaImpugnazione/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/iscrivinuovaimpugnazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "riesame",
+                                   "iscrizione",
+                                   "nuova"
+                               ]
+                  },
+                  {
+                      "id":  "riesame-wizard-assegnazione-magistrati",
+                      "title":  "Wizard assegnazione magistrati riesame",
+                      "section":  "Riesame",
+                      "type":  "wizard",
+                      "component":  "WizardAssegnazioneMagistratiRiesamePage",
+                      "componentPath":  "Pages/Riesame/AssegnazioneMagistrati/WizardAssegnazioneMagistratiRiesamePage.razor",
+                      "routeSource":  "Pages/Riesame/AssegnazioneMagistrati/WizardAssegnazioneMagistratiRiesamePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardassegnazionemagistratiriesame/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/wizardassegnazionemagistratiriesame",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "riesame",
+                                   "wizard",
+                                   "assegnazione"
+                               ]
+                  },
+                  {
+                      "id":  "riesame-elenco-impugnazioni-da-assegnare",
+                      "title":  "Elenco impugnazioni da assegnare",
+                      "section":  "Riesame",
+                      "type":  "list",
+                      "component":  "ElencoImpugnazioniDaAssegnareMagistratiRiesamePage",
+                      "componentPath":  "Pages/Riesame/AssegnazioneMagistrati/ElencoImpugnazioniDaAssegnareMagistratiRiesamePage.razor",
+                      "routeSource":  "Pages/Riesame/AssegnazioneMagistrati/ElencoImpugnazioniDaAssegnareMagistratiRiesamePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/impugnazionidaassegnare/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/impugnazionidaassegnare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "riesame",
+                                   "elenco",
+                                   "assegnazione"
+                               ]
+                  },
+                  {
+                      "id":  "scadenzario-indagini",
+                      "title":  "Attivita in scadenza indagini",
+                      "section":  "Scadenzario",
+                      "type":  "list",
+                      "component":  "ElencoAttivitaInScadenzaIndaginiPage",
+                      "componentPath":  "Pages/Scadenzario/ElencoAttivitaInScadenzaIndaginiPage.razor",
+                      "routeSource":  "Pages/Scadenzario/ElencoAttivitaInScadenzaIndaginiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/attivitainscadenzaindagini/{SessionId}",
+                                          "/attivitainscadenzaindagini/{SessionId}/complex/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/attivitainscadenzaindagini",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "scadenzario",
+                                   "indagini",
+                                   "elenco"
+                               ]
+                  },
+                  {
+                      "id":  "scadenzario-misure",
+                      "title":  "Attivita in scadenza misure",
+                      "section":  "Scadenzario",
+                      "type":  "list",
+                      "component":  "ElencoAttivitaInScadenzaMisurePage",
+                      "componentPath":  "Pages/Scadenzario/ElencoAttivitaInScadenzaMisurePage.razor",
+                      "routeSource":  "Pages/Scadenzario/ElencoAttivitaInScadenzaMisurePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/attivitainscadenzamisure/{SessionId}",
+                                          "/attivitainscadenzamisure/{SessionId}/complex/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/attivitainscadenzamisure",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "scadenzario",
+                                   "misure",
+                                   "elenco"
+                               ]
+                  },
+                  {
+                      "id":  "sfoglia-pdf",
+                      "title":  "Sfoglia PDF",
+                      "section":  "Documenti",
+                      "type":  "detail",
+                      "component":  "SfogliaPdfPage",
+                      "componentPath":  "Pages/SfogliaPdf/SfogliaPdfPage.razor",
+                      "routeSource":  "Pages/SfogliaPdf/SfogliaPdfPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/sfoglia-pdf/{CodSedeCompetenza}/{IdProced}/{IdOrdinamento}/{IdAtto}"
+                                      ],
+                      "urlSimplified":  "/sfoglia-pdf",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "documenti",
+                                   "pdf",
+                                   "preview"
+                               ]
+                  },
+                  {
+                      "id":  "pdp-elenco-atti-nomine",
+                      "title":  "Elenco atti nomine PDP",
+                      "section":  "Pdp",
+                      "type":  "list",
+                      "component":  "ElencoAttiNominePdpPage",
+                      "componentPath":  "Pages/Pdp/ElencoAttiNominePdpPage.razor",
+                      "routeSource":  "Pages/Pdp/ElencoAttiNominePdpPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/pdpattinomine/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/pdpattinomine",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "pdp",
+                                   "atti",
+                                   "nomine"
+                               ]
+                  },
+                  {
+                      "id":  "pdp-accoglimento-deposito",
+                      "title":  "Accoglimento deposito PDP",
+                      "section":  "Pdp",
+                      "type":  "form",
+                      "component":  "AccoglimentoDepositoPdpPage",
+                      "componentPath":  "Pages/Pdp/AccoglimentoDepositoPdpPage.razor",
+                      "routeSource":  "Pages/Pdp/AccoglimentoDepositoPdpPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/accoglimentodeposito/{SessionId}/data/{IdAtto}/{TipoOperazione}"
+                                      ],
+                      "urlSimplified":  "/accoglimentodeposito",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "pdp",
+                                   "deposito",
+                                   "accoglimento"
+                               ]
+                  },
+                  {
+                      "id":  "notifica-wizard-creazione",
+                      "title":  "Wizard creazione notifica atto",
+                      "section":  "NotificaAtti",
+                      "type":  "wizard",
+                      "component":  "WizardCreazioneNotificaAttoPage",
+                      "componentPath":  "Pages/NotificaAtti/WizardCreazioneNotificaAttoPage.razor",
+                      "routeSource":  "Pages/NotificaAtti/WizardCreazioneNotificaAttoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardcreazionenotificaatto/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/wizardcreazionenotificaatto",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "notifica",
+                                   "wizard",
+                                   "atto"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-annotazionipreliminarihome",
+                      "title":  "@Title",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "dashboard",
+                      "component":  "AnnotazioniPreliminariHomePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/AnnotazioniPreliminariHomePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/AnnotazioniPreliminariHomePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/annotazionipreliminari",
+                                          "/annotazionipreliminari/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/annotazionipreliminari",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoannotazionipreliminari",
+                      "title":  "@Title",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoAnnotazioniPreliminariPage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ElencoAnnotazioniPreliminariPage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ElencoAnnotazioniPreliminariPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencoannotazionipreliminari",
+                                          "/elencoannotazionipreliminari/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencoannotazionipreliminari",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoattiannotazionipreliminaridavalidare",
+                      "title":  "Annotazioni preliminari da validare",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoAttiAnnotazioniPreliminariDaValidarePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ElencoAttiAnnotazioniPreliminariDaValidarePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ElencoAttiAnnotazioniPreliminariDaValidarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencoattiannotazionipreliminaridavalidare",
+                                          "/elencoattiannotazionipreliminaridavalidare/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencoattiannotazionipreliminaridavalidare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoattiannotazionipreliminaririfiutate",
+                      "title":  "Annotazioni preliminari rifiutate",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoAttiAnnotazioniPreliminariRifiutatePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ElencoAttiAnnotazioniPreliminariRifiutatePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ElencoAttiAnnotazioniPreliminariRifiutatePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/attiannotazionipreliminaririfiutate",
+                                          "/attiannotazionipreliminaririfiutate/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/attiannotazionipreliminaririfiutate",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoattivitaannotazionipreliminari",
+                      "title":  "@Title",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoAttivitaAnnotazioniPreliminari",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ElencoAttivitaAnnotazioniPreliminari.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ElencoAttivitaAnnotazioniPreliminari.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencoattivitaannotazionipreliminari",
+                                          "/elencoattivitaannotazionipreliminari/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencoattivitaannotazionipreliminari",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoiscrizionidafinalizzare",
+                      "title":  "@Title",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoIscrizioniDaFinalizzarePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ElencoIscrizioniDaFinalizzarePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ElencoIscrizioniDaFinalizzarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/iscrizionidafinalizzare",
+                                          "/iscrizionidafinalizzare/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/iscrizionidafinalizzare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoiscrizioniincaricoannotazionipreliminari",
+                      "title":  "@Title",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoIscrizioniInCaricoAnnotazioniPreliminariPage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ElencoIscrizioniInCaricoAnnotazioniPreliminariPage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ElencoIscrizioniInCaricoAnnotazioniPreliminariPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencoiscrizioniincarico",
+                                          "/elencoiscrizioniincarico/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencoiscrizioniincarico",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoprovvedimentiiscrizionedepositati",
+                      "title":  "@Title",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoProvvedimentiIscrizioneDepositatiPage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ElencoProvvedimentiIscrizioneDepositatiPage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ElencoProvvedimentiIscrizioneDepositatiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/provvedimentiiscrizionedepositati",
+                                          "/provvedimentiiscrizionedepositati/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/provvedimentiiscrizionedepositati",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoseguitidaiscrivere",
+                      "title":  "@Title",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoSeguitiDaIscriverePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ElencoSeguitiDaIscriverePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ElencoSeguitiDaIscriverePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/seguitidaiscrivere",
+                                          "/seguitidaiscrivere/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/seguitidaiscrivere",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-generazionebozzaiscrizionemassivaannotazionepreliminare",
+                      "title":  "Documento",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "form",
+                      "component":  "GenerazioneBozzaIscrizioneMassivaAnnotazionePreliminarePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/GenerazioneBozzaIscrizioneMassivaAnnotazionePreliminarePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/GenerazioneBozzaIscrizioneMassivaAnnotazionePreliminarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/iscrizioneannotazionepreliminaremassiva",
+                                          "/iscrizioneannotazionepreliminaremassiva/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/iscrizioneannotazionepreliminaremassiva",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoattiannotazionipreliminariarchiviazionidafinalizzarepage-old",
+                      "title":  "Ignoti seriali",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoAttiAnnotazioniPreliminariArchiviazioniDaFinalizzarePage_OLD",
+                      "componentPath":  "Pages/AnnotazionePreliminare/IgnotiSeriali/ElencoAttiAnnotazioniPreliminariArchiviazioniDaFinalizzarePage_OLD.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/IgnotiSeriali/ElencoAttiAnnotazioniPreliminariArchiviazioniDaFinalizzarePage_OLD.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencoattiannotazionipreliminariarchiviazionidafinalizzare_OLD",
+                                          "/elencoattiannotazionipreliminariarchiviazionidafinalizzare_OLD/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencoattiannotazionipreliminariarchiviazionidafinalizzare_OLD",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-elencoattiannotazionipreliminariarchiviazionipage-old",
+                      "title":  "Ignoti seriali",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "list",
+                      "component":  "ElencoAttiAnnotazioniPreliminariArchiviazioniPage_OLD",
+                      "componentPath":  "Pages/AnnotazionePreliminare/IgnotiSeriali/ElencoAttiAnnotazioniPreliminariArchiviazioniPage_OLD.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/IgnotiSeriali/ElencoAttiAnnotazioniPreliminariArchiviazioniPage_OLD.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencoattiannotazionipreliminariarchiviazioni_OLD",
+                                          "/elencoattiannotazionipreliminariarchiviazioni_OLD/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencoattiannotazionipreliminariarchiviazioni_OLD",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-wizardtrasmettiiscrizioneignotiserialimassivo",
+                      "title":  "Modello",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "wizard",
+                      "component":  "WizardTrasmettiIscrizioneIgnotiSerialiMassivoPage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/IgnotiSeriali/WizardTrasmettiIscrizioneIgnotiSerialiMassivoPage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/IgnotiSeriali/WizardTrasmettiIscrizioneIgnotiSerialiMassivoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardtrasmettiiscrizioneignotiserialimassivo",
+                                          "/wizardtrasmettiiscrizioneignotiserialimassivo/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardtrasmettiiscrizioneignotiserialimassivo",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-trasferimentoattoinnuovoprocedimento",
+                      "title":  "Validazione Annotazione preliminare",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "form",
+                      "component":  "TrasferimentoAttoInNuovoProcedimentoPage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/TrasferimentoAttoInNuovoProcedimentoPage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/TrasferimentoAttoInNuovoProcedimentoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/trasferimentoattoinaltroprocedimento",
+                                          "/trasferimentoattoinaltroprocedimento/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/trasferimentoattoinaltroprocedimento",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-validazioneannotazionepreliminare",
+                      "title":  "@GetTitle()",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "form",
+                      "component":  "ValidazioneAnnotazionePreliminarePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/ValidazioneAnnotazionePreliminarePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/ValidazioneAnnotazionePreliminarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/validazioneannotazionepreliminare",
+                                          "/validazioneannotazionepreliminare/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/validazioneannotazionepreliminare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-wizardriconciliazioneannotazionepreliminare",
+                      "title":  "Wizard Riconciliazione Annotazione Preliminare",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "wizard",
+                      "component":  "WizardRiconciliazioneAnnotazionePreliminarePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/WizardRiconciliazioneAnnotazionePreliminarePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/WizardRiconciliazioneAnnotazionePreliminarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardriconciliazioneannotazionepreliminare",
+                                          "/wizardriconciliazioneannotazionepreliminare/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/wizardriconciliazioneannotazionepreliminare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-wizardtrasmettiiscrizionemassivo",
+                      "title":  "Wizard Trasmetti Iscrizione Massivo",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "wizard",
+                      "component":  "WizardTrasmettiIscrizioneMassivoPage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/WizardTrasmettiIscrizioneMassivoPage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/WizardTrasmettiIscrizioneMassivoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardtrasmettiiscrizionemassivo",
+                                          "/wizardtrasmettiiscrizionemassivo/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardtrasmettiiscrizionemassivo",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "annotazionepreliminare-wizardtrasmettiiscrizione",
+                      "title":  "Wizard Trasmetti Iscrizione",
+                      "section":  "AnnotazionePreliminare",
+                      "type":  "wizard",
+                      "component":  "WizardTrasmettiIscrizionePage",
+                      "componentPath":  "Pages/AnnotazionePreliminare/WizardTrasmettiIscrizionePage.razor",
+                      "routeSource":  "Pages/AnnotazionePreliminare/WizardTrasmettiIscrizionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardtrasmettiiscrizione",
+                                          "/wizardtrasmettiiscrizione/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/wizardtrasmettiiscrizione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "annotazionepreliminare"
+                               ]
+                  },
+                  {
+                      "id":  "applanding-razor-applanding",
+                      "title":  "Apertura APP 1.0",
+                      "section":  "AppLanding.razor",
+                      "type":  "form",
+                      "component":  "AppLanding",
+                      "componentPath":  "Pages/AppLanding.razor",
+                      "routeSource":  "Pages/AppLanding.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/appLanding"
+                                      ],
+                      "urlSimplified":  "/",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "applanding.razor"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-selezionadestinatari",
+                      "title":  "Atto",
+                      "section":  "AttoInBozza",
+                      "type":  "form",
+                      "component":  "SelezionaDestinatariPage",
+                      "componentPath":  "Pages/AttoInBozza/Comunicazione/SelezionaDestinatariPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Comunicazione/SelezionaDestinatariPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/selezionadestinatari",
+                                          "/selezionadestinatari/{SessionId}",
+                                          "/selezionadestinatari/{SessionId}/complex/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/selezionadestinatari",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzacomunicazioneallapg",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaComunicazioneAllaPGPage",
+                      "componentPath":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneAllaPGPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneAllaPGPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardcomunicazionepg",
+                                          "/wizardcomunicazionepg/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardcomunicazionepg",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzacomunicazionedelegaindagini",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaComunicazioneDelegaIndaginiPage",
+                      "componentPath":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneDelegaIndaginiPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneDelegaIndaginiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardcomunicazionedelegaindagini",
+                                          "/wizardcomunicazionedelegaindagini/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardcomunicazionedelegaindagini",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzacomunicazionedelegamisuracautelare",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaComunicazioneDelegaMisuraCautelarePage",
+                      "componentPath":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneDelegaMisuraCautelarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneDelegaMisuraCautelarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardcomunicazionedelegamisuracautelare",
+                                          "/wizardcomunicazionedelegamisuracautelare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardcomunicazionedelegamisuracautelare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzacomunicazionesollecitodelegaindagine",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaComunicazioneSollecitoDelegaIndaginePage",
+                      "componentPath":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneSollecitoDelegaIndaginePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneSollecitoDelegaIndaginePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardcomunicazionesollecitodelegaindagini",
+                                          "/wizardcomunicazionesollecitodelegaindagini/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardcomunicazionesollecitodelegaindagini",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzacomunicazionestandard",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaComunicazioneStandardPage",
+                      "componentPath":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneStandardPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Comunicazione/WizardAttoInBozzaComunicazioneStandardPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardcomunicazione",
+                                          "/wizardcomunicazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardcomunicazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzacomunicazionestandardmodello37",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaComunicazioneStandardModello37Page",
+                      "componentPath":  "Pages/AttoInBozza/ComunicazioneModello37/WizardAttoInBozzaComunicazioneStandardModello37Page.razor",
+                      "routeSource":  "Pages/AttoInBozza/ComunicazioneModello37/WizardAttoInBozzaComunicazioneStandardModello37Page.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardcomunicazionemodello37",
+                                          "/wizardcomunicazionemodello37/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardcomunicazionemodello37",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-dettaglioattoinbozza",
+                      "title":  "Dettaglio atto in bozza",
+                      "section":  "AttoInBozza",
+                      "type":  "detail",
+                      "component":  "DettaglioAttoInBozzaPage",
+                      "componentPath":  "Pages/AttoInBozza/DettaglioAttoInBozzaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/DettaglioAttoInBozzaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/dettaglioattoinbozza",
+                                          "/dettaglioattoinbozza/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/dettaglioattoinbozza",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-dettagliorichiestatrasmissioneinduefasi",
+                      "title":  "Dettaglio richiesta",
+                      "section":  "AttoInBozza",
+                      "type":  "detail",
+                      "component":  "DettaglioRichiestaTrasmissioneInDueFasiPage",
+                      "componentPath":  "Pages/AttoInBozza/DettaglioRichiestaTrasmissioneInDueFasiPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/DettaglioRichiestaTrasmissioneInDueFasiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/dettagliorichiestatrasmissioneduefasi",
+                                          "/dettagliorichiestatrasmissioneduefasi/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/dettagliorichiestatrasmissioneduefasi",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentoarchiviazione",
+                      "title":  "Wizard Atto In Bozza Documento Archiviazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoArchiviazionePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoArchiviazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoArchiviazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentoarchiviazione",
+                                          "/wizarddocumentoarchiviazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentoarchiviazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentodafirmare",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoDaFirmarePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoDaFirmarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoDaFirmarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentodafirmare",
+                                          "/wizarddocumentodafirmare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentodafirmare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentodecretopenale",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoDecretoPenalePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoDecretoPenalePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoDecretoPenalePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentodecretopenale",
+                                          "/wizarddocumentodecretopenale/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentodecretopenale",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentodifferimentoavvisoscadenzatermini",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoDifferimentoAvvisoScadenzaTerminiPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoDifferimentoAvvisoScadenzaTerminiPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoDifferimentoAvvisoScadenzaTerminiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentodifferimentoavvisoscadenzatermini",
+                                          "/wizarddocumentodifferimentoavvisoscadenzatermini/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentodifferimentoavvisoscadenzatermini",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentointerrogatorio",
+                      "title":  "Wizard Atto In Bozza Documento Interrogatorio",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoInterrogatorioPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoInterrogatorioPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoInterrogatorioPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentointerrogatorio",
+                                          "/wizarddocumentointerrogatorio/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentointerrogatorio",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentoiscrizioneannotazionepreliminare",
+                      "title":  "Wizard Atto In Bozza Documento Iscrizione Annotazione Preliminare",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoIscrizioneAnnotazionePreliminarePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoIscrizioneAnnotazionePreliminarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoIscrizioneAnnotazionePreliminarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardiscrizioneannotazionepreliminare",
+                                          "/wizardiscrizioneannotazionepreliminare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardiscrizioneannotazionepreliminare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentolatitanza",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoLatitanzaPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoLatitanzaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoLatitanzaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentolatitanza",
+                                          "/wizarddocumentolatitanza/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentolatitanza",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentopareremessaallaprova",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoParereMessaAllaProvaPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoParereMessaAllaProvaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoParereMessaAllaProvaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentopareremessaallaprova",
+                                          "/wizarddocumentopareremessaallaprova/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentopareremessaallaprova",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentoparere",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoParerePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoParerePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoParerePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentoparere",
+                                          "/wizarddocumentoparere/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentoparere",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentorevocamessaallaprova",
+                      "title":  "Wizard Atto In Bozza Documento Revoca Messa Alla Prova",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoRevocaMessaAllaProvaPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoRevocaMessaAllaProvaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoRevocaMessaAllaProvaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentorevocamessaallaprova",
+                                          "/wizarddocumentorevocamessaallaprova/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentorevocamessaallaprova",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentorevoca",
+                      "title":  "Wizard Atto In Bozza Documento Revoca",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoRevocaPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoRevocaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoRevocaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentorevoca",
+                                          "/wizarddocumentorevoca/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentorevoca",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentorichiestaparere",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoRichiestaParerePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoRichiestaParerePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoRichiestaParerePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentorichiestaparere",
+                                          "/wizarddocumentorichiestaparere/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentorichiestaparere",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentoriunione",
+                      "title":  "Wizard Atto In Bozza Documento Riunione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoRiunionePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoRiunionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoRiunionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentoriunione",
+                                          "/wizarddocumentoriunione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentoriunione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentosecretazione",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoSecretazionePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoSecretazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoSecretazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentosecretazione",
+                                          "/wizarddocumentosecretazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentosecretazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentosentenza",
+                      "title":  "Wizard Atto In Bozza Documento Sentenza",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoSentenzaPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoSentenzaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoSentenzaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentosentenza",
+                                          "/wizarddocumentosentenza/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentosentenza",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentosequestroprobatorio",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoSequestroProbatorioPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoSequestroProbatorioPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoSequestroProbatorioPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentosequestroprobatorio",
+                                          "/wizarddocumentosequestroprobatorio/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentosequestroprobatorio",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentostandard",
+                      "title":  "Wizard Atto In Bozza Documento Standard",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoStandardPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoStandardPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoStandardPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentostandard",
+                                          "/wizarddocumentostandard/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentostandard",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentotrasferimentonotiziadireato",
+                      "title":  "Wizard Atto In Bozza Documento Trasferimento Notizia Di Reato",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoTrasferimentoNotiziaDiReatoPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoTrasferimentoNotiziaDiReatoPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoTrasferimentoNotiziaDiReatoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentotrasferimentonotiziareato",
+                                          "/wizarddocumentotrasferimentonotiziareato/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentotrasferimentonotiziareato",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentotrasmissioneattiriesame",
+                      "title":  "Wizard Atto In Bozza Documento Trasmissione Atti Riesame",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoTrasmissioneAttiRiesamePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoTrasmissioneAttiRiesamePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoTrasmissioneAttiRiesamePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentotrasmissioneattiriesame",
+                                          "/wizarddocumentotrasmissioneattiriesame/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentotrasmissioneattiriesame",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentoudienzagiudizioabbreviato",
+                      "title":  "Wizard Atto In Bozza Documento Udienza Giudizio Abbreviato",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoUdienzaGiudizioAbbreviatoPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoUdienzaGiudizioAbbreviatoPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoUdienzaGiudizioAbbreviatoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentoudienzagiudizioabbreviato",
+                                          "/wizarddocumentoudienzagiudizioabbreviato/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentoudienzagiudizioabbreviato",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentoudienza",
+                      "title":  "Wizard Atto In Bozza Documento Udienza",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoUdienzaPage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoUdienzaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoUdienzaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizarddocumentoudienza",
+                                          "/wizarddocumentoudienza/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizarddocumentoudienza",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzadocumentoverbale",
+                      "title":  "false",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaDocumentoVerbalePage",
+                      "componentPath":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoVerbalePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Documento/WizardAttoInBozzaDocumentoVerbalePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardverbale",
+                                          "/wizardverbale/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardverbale",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-elencoattiinbozzaannotazionipreliminari",
+                      "title":  "Annotazioni preliminari in bozza",
+                      "section":  "AttoInBozza",
+                      "type":  "list",
+                      "component":  "ElencoAttiInBozzaAnnotazioniPreliminariPage",
+                      "componentPath":  "Pages/AttoInBozza/ElencoAttiInBozzaAnnotazioniPreliminariPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ElencoAttiInBozzaAnnotazioniPreliminariPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencoattiinbozzaannotazionipreliminari",
+                                          "/elencoattiinbozzaannotazionipreliminari/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencoattiinbozzaannotazionipreliminari",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-elencoattiinbozza",
+                      "title":  "Atti in lavorazione",
+                      "section":  "AttoInBozza",
+                      "type":  "list",
+                      "component":  "ElencoAttiInBozzaPage",
+                      "componentPath":  "Pages/AttoInBozza/ElencoAttiInBozzaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ElencoAttiInBozzaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/elencoattiinbozza",
+                                          "/elencoattiinbozza/{SessionId}/data/{*complexParsId}"
+                                      ],
+                      "urlSimplified":  "/elencoattiinbozza",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzanotificaarchiviazione",
+                      "title":  "Wizard Atto In Bozza Notifica Archiviazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaNotificaArchiviazionePage",
+                      "componentPath":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaArchiviazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaArchiviazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardnotificaarchiviazione",
+                                          "/wizardnotificaarchiviazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardnotificaarchiviazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzanotificacitazione",
+                      "title":  "Wizard Atto In Bozza Notifica Citazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaNotificaCitazionePage",
+                      "componentPath":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaCitazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaCitazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardnotificacitazione",
+                                          "/wizardnotificacitazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardnotificacitazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzanotificafissazioneconfronto",
+                      "title":  "Wizard Atto In Bozza Notifica Fissazione Confronto",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaNotificaFissazioneConfrontoPage",
+                      "componentPath":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaFissazioneConfrontoPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaFissazioneConfrontoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardnotificafissazioneconfronto",
+                                          "/wizardnotificafissazioneconfronto/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardnotificafissazioneconfronto",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzanotificainterrogatoriogaranzia",
+                      "title":  "Wizard Atto In Bozza Notifica Interrogatorio Garanzia",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaNotificaInterrogatorioGaranziaPage",
+                      "componentPath":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaInterrogatorioGaranziaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaInterrogatorioGaranziaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardnotificainterrogatoriogaranzia",
+                                          "/wizardnotificainterrogatoriogaranzia/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardnotificainterrogatoriogaranzia",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzanotificasollecitoarchiviazione",
+                      "title":  "Wizard Atto In Bozza Notifica Sollecito Archiviazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaNotificaSollecitoArchiviazionePage",
+                      "componentPath":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaSollecitoArchiviazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaSollecitoArchiviazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardnotificasollecitoarchiviazione",
+                                          "/wizardnotificasollecitoarchiviazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardnotificasollecitoarchiviazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzanotificastandard",
+                      "title":  "Wizard Atto In Bozza Notifica Standard",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaNotificaStandardPage",
+                      "componentPath":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaStandardPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaStandardPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardnotifica",
+                                          "/wizardnotifica/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardnotifica",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzanotificaudienza",
+                      "title":  "Wizard Atto In Bozza Notifica Udienza",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaNotificaUdienzaPage",
+                      "componentPath":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaUdienzaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Notifica/WizardAttoInBozzaNotificaUdienzaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardnotificaudienza",
+                                          "/wizardnotificaudienza/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardnotificaudienza",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaomissis",
+                      "title":  "Wizard Atto In Bozza Omissis",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaOmissisPage",
+                      "componentPath":  "Pages/AttoInBozza/Omissis/WizardAttoInBozzaOmissisPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Omissis/WizardAttoInBozzaOmissisPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardomissis",
+                                          "/wizardomissis/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardomissis",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaomissismodello37",
+                      "title":  "Wizard Atto In Bozza Omissis Modello37",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaOmissisModello37Page",
+                      "componentPath":  "Pages/AttoInBozza/OmissisModello37/WizardAttoInBozzaOmissisModello37Page.razor",
+                      "routeSource":  "Pages/AttoInBozza/OmissisModello37/WizardAttoInBozzaOmissisModello37Page.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardomissismodello37",
+                                          "/wizardomissismodello37/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardomissismodello37",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoabbreviato",
+                      "title":  "Wizard Atto In Bozza Provvedimento Abbreviato",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAbbreviatoPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoAbbreviatoPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoAbbreviatoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoabbreviato",
+                                          "/wizardprovvedimentoabbreviato/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoabbreviato",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoaggravamentomisuracautelare",
+                      "title":  "Wizard Atto In Bozza Provvedimento Aggravamento Misura Cautelare",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAggravamentoMisuraCautelarePage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoAggravamentoMisuraCautelarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoAggravamentoMisuraCautelarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoaggravamentomisuracautelare",
+                                          "/wizardprovvedimentoaggravamentomisuracautelare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoaggravamentomisuracautelare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoarchiviazione",
+                      "title":  "Wizard Atto In Bozza Provvedimento Archiviazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoArchiviazionePage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoArchiviazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoArchiviazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoarchiviazione",
+                                          "/wizardprovvedimentoarchiviazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoarchiviazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoattiriesame",
+                      "title":  "Wizard Atto In Bozza Provvedimento Atti Riesame",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAttiRiesamePage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoAttiRiesamePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoAttiRiesamePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoattiriesame",
+                                          "/wizardprovvedimentoattiriesame/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoattiriesame",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentodecretopenale",
+                      "title":  "Wizard Atto In Bozza Provvedimento Decreto Penale",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoDecretoPenalePage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoDecretoPenalePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoDecretoPenalePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentodecretopenale",
+                                          "/wizardprovvedimentodecretopenale/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentodecretopenale",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentogiudizio",
+                      "title":  "Wizard Atto In Bozza Provvedimento Giudizio",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoGiudizioPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoGiudizioPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoGiudizioPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentogiudizio",
+                                          "/wizardprovvedimentogiudizio/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentogiudizio",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoincidenteprobatorio",
+                      "title":  "Wizard Atto In Bozza Provvedimento Incidente Probatorio",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoIncidenteProbatorioPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoIncidenteProbatorioPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoIncidenteProbatorioPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoincidenteprobatorio",
+                                          "/wizardprovvedimentoincidenteprobatorio/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoincidenteprobatorio",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoispezioneperquisizionesequestro",
+                      "title":  "Wizard Atto In Bozza Provvedimento Ispezione Perquisizione Sequestro",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoIspezionePerquisizioneSequestroPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoIspezionePerquisizioneSequestroPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoIspezionePerquisizioneSequestroPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoispezioneierquisizionesequestro",
+                                          "/wizardprovvedimentoispezioneierquisizionesequestro/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoispezioneierquisizionesequestro",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentomessaallaprova",
+                      "title":  "Wizard Atto In Bozza Provvedimento Messa Alla Prova",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoMessaAllaProvaPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoMessaAllaProvaPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoMessaAllaProvaPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentomessaallaprova",
+                                          "/wizardprovvedimentomessaallaprova/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentomessaallaprova",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentomisuracautelare",
+                      "title":  "Wizard Atto In Bozza Provvedimento Misura Cautelare",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoMisuraCautelarePage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoMisuraCautelarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoMisuraCautelarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentomisuracautelare",
+                                          "/wizardprovvedimentomisuracautelare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentomisuracautelare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoprorogamisuracautelare",
+                      "title":  "Wizard Atto In Bozza Provvedimento Proroga Misura Cautelare",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoProrogaMisuraCautelarePage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoProrogaMisuraCautelarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoProrogaMisuraCautelarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoprorogamisuracautelare",
+                                          "/wizardprovvedimentoprorogamisuracautelare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoprorogamisuracautelare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentorestituzioneatti",
+                      "title":  "Wizard Atto In Bozza Provvedimento Restituzione Atti",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoRestituzioneAttiPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoRestituzioneAttiPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoRestituzioneAttiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentorestituzioneatti",
+                                          "/wizardprovvedimentorestituzioneatti/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentorestituzioneatti",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoretrodatazione",
+                      "title":  "Wizard Atto In Bozza Provvedimento Retrodatazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoRetrodatazionePage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoRetrodatazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoRetrodatazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoretrodatazione",
+                                          "/wizardprovvedimentoretrodatazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoretrodatazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentostandard",
+                      "title":  "Wizard Atto In Bozza Provvedimento Standard",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoStandardPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoStandardPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoStandardPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimento",
+                                          "/wizardprovvedimento/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimento",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentotabulatinew",
+                      "title":  "Wizard Atto In Bozza Provvedimento Tabulati New",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoTabulatiNewPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoTabulatiNewPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoTabulatiNewPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentotabulatinew",
+                                          "/wizardprovvedimentotabulatinew/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentotabulatinew",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentotabulati",
+                      "title":  "Wizard Atto In Bozza Provvedimento Tabulati",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoTabulatiPage",
+                      "componentPath":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoTabulatiPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Provvedimento/WizardAttoInBozzaProvvedimentoTabulatiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentotabulati",
+                                          "/wizardprovvedimentotabulati/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentotabulati",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoautonomoautorizzazioneaprocedere",
+                      "title":  "Wizard Atto In Bozza Provvedimento Autonomo Autorizzazione AProcedere",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAutonomoAutorizzazioneAProcederePage",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoAutorizzazioneAProcederePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoAutorizzazioneAProcederePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoautonomoautorizzazioneprocedere",
+                                          "/wizardprovvedimentoautonomoautorizzazioneprocedere/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoautonomoautorizzazioneprocedere",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoautonomoesibizioneatti",
+                      "title":  "Wizard Atto In Bozza Provvedimento Autonomo Esibizione Atti",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAutonomoEsibizioneAttiPage",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoEsibizioneAttiPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoEsibizioneAttiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoautonomoesibizioneatti",
+                                          "/wizardprovvedimentoautonomoesibizioneatti/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoautonomoesibizioneatti",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoautonomoispezione",
+                      "title":  "Wizard Atto In Bozza Provvedimento Autonomo Ispezione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAutonomoIspezionePage",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoIspezionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoIspezionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoautonomoispezione",
+                                          "/wizardprovvedimentoautonomoispezione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoautonomoispezione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoautonomolocalizzazione",
+                      "title":  "Wizard Atto In Bozza Provvedimento Autonomo Localizzazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAutonomoLocalizzazionePage",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoLocalizzazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoLocalizzazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoautonomolocalizzazione",
+                                          "/wizardprovvedimentoautonomolocalizzazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoautonomolocalizzazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoautonomoperquisizione",
+                      "title":  "Wizard Atto In Bozza Provvedimento Autonomo Perquisizione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAutonomoPerquisizionePage",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoPerquisizionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoPerquisizionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoautonomoperquisizione",
+                                          "/wizardprovvedimentoautonomoperquisizione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoautonomoperquisizione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoautonomoseparazione",
+                      "title":  "Wizard Atto In Bozza Provvedimento Autonomo Separazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAutonomoSeparazionePage",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoSeparazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoSeparazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoautonomoseparazione",
+                                          "/wizardprovvedimentoautonomoseparazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoautonomoseparazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoautonomostandard",
+                      "title":  "Wizard Atto In Bozza Provvedimento Autonomo Standard",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAutonomoStandardPage",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoStandardPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoStandardPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoautonomo",
+                                          "/wizardprovvedimentoautonomo/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoautonomo",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentoautonomotabulatipr",
+                      "title":  "Wizard Atto In Bozza Provvedimento Autonomo Tabulati PR",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoAutonomoTabulatiPRPage",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoTabulatiPRPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoAutonomo/WizardAttoInBozzaProvvedimentoAutonomoTabulatiPRPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentoautonomopr",
+                                          "/wizardprovvedimentoautonomopr/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentoautonomopr",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzaprovvedimentostandardmodello37",
+                      "title":  "Wizard Atto In Bozza Provvedimento Standard Modello37",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaProvvedimentoStandardModello37Page",
+                      "componentPath":  "Pages/AttoInBozza/ProvvedimentoModello37/WizardAttoInBozzaProvvedimentoStandardModello37Page.razor",
+                      "routeSource":  "Pages/AttoInBozza/ProvvedimentoModello37/WizardAttoInBozzaProvvedimentoStandardModello37Page.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardprovvedimentomodello37",
+                                          "/wizardprovvedimentomodello37/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardprovvedimentomodello37",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestaaggravamentomisuracautelare",
+                      "title":  "Wizard Atto In Bozza Richiesta Aggravamento Misura Cautelare",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaAggravamentoMisuraCautelarePage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaAggravamentoMisuraCautelarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaAggravamentoMisuraCautelarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestaaggravamentomisuracautelare",
+                                          "/wizardrichiestaaggravamentomisuracautelare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestaaggravamentomisuracautelare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestaarchiviazione",
+                      "title":  "Wizard Atto In Bozza Richiesta Archiviazione",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaArchiviazionePage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaArchiviazionePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaArchiviazionePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestaarchiviazione",
+                                          "/wizardrichiestaarchiviazione/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestaarchiviazione",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestaattiriesame",
+                      "title":  "Wizard Atto In Bozza Richiesta Atti Riesame",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaAttiRiesamePage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaAttiRiesamePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaAttiRiesamePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestaattiriesame",
+                                          "/wizardrichiestaattiriesame/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestaattiriesame",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestaconvalidaarresto",
+                      "title":  "Wizard Atto In Bozza Richiesta Convalida Arresto",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaConvalidaArrestoPage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaConvalidaArrestoPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaConvalidaArrestoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestaconvalidaarresto",
+                                          "/wizardrichiestaconvalidaarresto/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestaconvalidaarresto",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestadecretopenale",
+                      "title":  "Wizard Atto In Bozza Richiesta Decreto Penale",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaDecretoPenalePage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaDecretoPenalePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaDecretoPenalePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestadecretopenale",
+                                          "/wizardrichiestadecretopenale/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestadecretopenale",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestagiudiziodirettissimo",
+                      "title":  "Wizard Atto In Bozza Richiesta Giudizio Direttissimo",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaGiudizioDirettissimoPage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaGiudizioDirettissimoPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaGiudizioDirettissimoPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestagiudiziodirettissimo",
+                                          "/wizardrichiestagiudiziodirettissimo/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestagiudiziodirettissimo",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestagiudizio",
+                      "title":  "Wizard Atto In Bozza Richiesta Giudizio",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaGiudizioPage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaGiudizioPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaGiudizioPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestagiudizio",
+                                          "/wizardrichiestagiudizio/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestagiudizio",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestagiudiziopresentazionearrestati",
+                      "title":  "Wizard Atto In Bozza Richiesta Giudizio Presentazione Arrestati",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaGiudizioPresentazioneArrestatiPage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaGiudizioPresentazioneArrestatiPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaGiudizioPresentazioneArrestatiPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestagiudiziopresentazionearrestati",
+                                          "/wizardrichiestagiudiziopresentazionearrestati/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestagiudiziopresentazionearrestati",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestaincidenteprobatorio",
+                      "title":  "Wizard Atto In Bozza Richiesta Incidente Probatorio",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaIncidenteProbatorioPage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaIncidenteProbatorioPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaIncidenteProbatorioPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestaincidenteprobatorio",
+                                          "/wizardrichiestaincidenteprobatorio/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestaincidenteprobatorio",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestaispezioneperquisizionesequestro",
+                      "title":  "Wizard Atto In Bozza Richiesta Ispezione Perquisizione Sequestro",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaIspezionePerquisizioneSequestroPage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaIspezionePerquisizioneSequestroPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaIspezionePerquisizioneSequestroPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestaispezioneperquisizionesequestro",
+                                          "/wizardrichiestaispezioneperquisizionesequestro/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestaispezioneperquisizionesequestro",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestamisuracautelare",
+                      "title":  "Wizard Atto In Bozza Richiesta Misura Cautelare",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaMisuraCautelarePage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaMisuraCautelarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaMisuraCautelarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestamisuracautelare",
+                                          "/wizardrichiestamisuracautelare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestamisuracautelare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestaprorogamisuracautelare",
+                      "title":  "Wizard Atto In Bozza Richiesta Proroga Misura Cautelare",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaProrogaMisuraCautelarePage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaProrogaMisuraCautelarePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaProrogaMisuraCautelarePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestaprorogamisuracautelare",
+                                          "/wizardrichiestaprorogamisuracautelare/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestaprorogamisuracautelare",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestasequestroprobatorio",
+                      "title":  "Wizard Atto In Bozza Richiesta Sequestro Probatorio",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaSequestroProbatorioPage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaSequestroProbatorioPage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaSequestroProbatorioPage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestasequestroprobatorio",
+                                          "/wizardrichiestasequestroprobatorio/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestasequestroprobatorio",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  },
+                  {
+                      "id":  "attoinbozza-wizardattoinbozzarichiestasollecitoattiriesame",
+                      "title":  "Wizard Atto In Bozza Richiesta Sollecito Atti Riesame",
+                      "section":  "AttoInBozza",
+                      "type":  "wizard",
+                      "component":  "WizardAttoInBozzaRichiestaSollecitoAttiRiesamePage",
+                      "componentPath":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaSollecitoAttiRiesamePage.razor",
+                      "routeSource":  "Pages/AttoInBozza/Richiesta/WizardAttoInBozzaRichiestaSollecitoAttiRiesamePage.razor.cs::PageDirective",
+                      "urlPatterns":  [
+                                          "/wizardrichiestasollecitoattiriesame",
+                                          "/wizardrichiestasollecitoattiriesame/{SessionId}/data/{CacheKey}"
+                                      ],
+                      "urlSimplified":  "/wizardrichiestasollecitoattiriesame",
+                      "screenshot":  null,
+                      "tags":  [
+                                   "attoinbozza"
+                               ]
+                  }
+              ]
+}
