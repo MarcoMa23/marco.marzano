@@ -11,7 +11,7 @@ Nel menu laterale viene aggiunto un nuovo gruppo **"Gestione Trasmissioni"** con
 - Trasmissioni atti o fascicolo
 - Trasmissioni documenti per posta
 
-## Mappa del flusso (7 pagine)
+## Mappa del flusso (8 pagine)
 
 | # | File | Pagina | Descrizione |
 |---|------|--------|-------------|
@@ -22,6 +22,7 @@ Nel menu laterale viene aggiunto un nuovo gruppo **"Gestione Trasmissioni"** con
 | 5 | `05-wizard-associazione.html` | Wizard Step 4: Associazione richiesta | Step opzionale per associare la trasmissione a una richiesta esistente |
 | 6 | `06-wizard-destinatario.html` | Wizard Step 5: Destinatario e riepilogo | Form selezione ufficio (Distretto/Tipologia/Sede) + riepilogo completo trasmissione |
 | 7 | `07-elenco-post-invio.html` | Conferma invio | Elenco trasmissioni aggiornato con la nuova riga in stato "Inviata" + notifica di successo |
+| **8** | **`08-dettaglio-fascicolo-documenti.html`** | **Dettaglio fascicolo — tab Documenti** | **Alberatura del fascicolo con Trasmissioni espanse: FALDONE PRINCIPALE della trasmissione contiene i 3 atti trasmessi, ciascuno con tooltip (data trasmissione + Lettera di accompagno)** |
 
 ### Flusso utente
 
@@ -65,7 +66,14 @@ Nel menu laterale viene aggiunto un nuovo gruppo **"Gestione Trasmissioni"** con
  ┌─────────────────┐
  │  07. Conferma    │  ← Elenco aggiornato
  │  invio           │  con riga nuova + toast successo
- └─────────────────┘
+ └────────┬────────┘
+          │ Click "DETTAGLIO" sul fascicolo
+          ▼
+ ┌─────────────────────────────────┐
+ │  08. Dettaglio fascicolo        │  
+ │  Tab Documenti → Trasmissioni   │  Alberatura: FALDONE PRINCIPALE
+ │  con atti trasmessi + tooltip   │  con tooltip data + lettera accompagno
+ └─────────────────────────────────┘
 ```
 
 ## Dati mock

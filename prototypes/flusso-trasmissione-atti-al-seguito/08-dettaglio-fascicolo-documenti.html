@@ -1,0 +1,818 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fascicolo PM NOTI 2026/621234 BOLOGNA - Documenti</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/aed3-prototype.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===== ALBERATURA DETTAGLIO (senza checkbox, con azioni) ===== */
+    .doc-tree {
+      border: 1px solid var(--stroke-light);
+      border-radius: 0.5rem;
+      background: white;
+      overflow: hidden;
+      font-size: 0.8125rem;
+    }
+    .doc-tree-row {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--stroke-light);
+      gap: 0.375rem;
+      min-height: 40px;
+    }
+    .doc-tree-row:last-child { border-bottom: none; }
+    .doc-tree-row:hover { background: var(--neutral-50); }
+    .doc-tree-row.highlighted { background: var(--primary-50); }
+    .doc-tree-row.transmission-folder { background: #e3f2fd; }
+    .doc-tree-toggle {
+      width: 18px; height: 18px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .doc-tree-spacer { width: 18px; flex-shrink: 0; }
+    .doc-tree-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .doc-tree-icon-blue { color: var(--primary-base); }
+    .doc-tree-icon-send { color: #1565c0; }
+    .doc-tree-icon-folder { color: var(--primary-300); }
+    .doc-tree-label {
+      flex: 1;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .doc-tree-label strong { font-weight: 600; }
+    .doc-tree-label .date-info {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+    }
+    .doc-tree-count {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      margin-right: 0.5rem;
+    }
+    .doc-tree-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-shrink: 0;
+    }
+    .doc-action-btn {
+      background: none;
+      border: none;
+      padding: 0.25rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      font-size: 0.75rem;
+      gap: 0.125rem;
+    }
+    .doc-action-btn:hover { background: var(--primary-50); color: var(--primary-base); }
+    .doc-action-btn.sfoglia { color: var(--primary-base); font-weight: 600; font-size: 0.75rem; }
+    .doc-action-btn.apri { color: var(--primary-base); font-weight: 600; font-size: 0.75rem; }
+
+    /* ===== INFO TOOLTIP (trasmissione) ===== */
+    .doc-info-wrapper { position: relative; display: flex; align-items: center; }
+    .doc-info-tooltip {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      border: 1px solid var(--stroke-light);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      min-width: 260px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      z-index: 9999;
+      pointer-events: auto;
+    }
+    .doc-info-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: white;
+    }
+    .doc-info-tooltip::before {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 7px solid transparent;
+      border-top-color: var(--stroke-light);
+      margin-top: 1px;
+    }
+    .doc-info-wrapper:hover .doc-info-tooltip,
+    .doc-info-wrapper.open .doc-info-tooltip {
+      display: block;
+    }
+    .tooltip-label { font-size: 0.6875rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+    .tooltip-value { font-size: 0.8125rem; color: var(--text-primary); font-weight: 600; margin-bottom: 0.625rem; }
+    .tooltip-action-link {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      color: var(--primary-base); font-size: 0.8125rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      padding: 0.375rem 0.625rem;
+      background: var(--primary-50);
+      border-radius: 4px;
+      border: none;
+      width: 100%;
+    }
+    .tooltip-action-link:hover { background: var(--primary-100); }
+    .tooltip-divider { border: none; border-top: 1px solid var(--stroke-light); margin: 0.5rem 0; }
+
+    /* ===== CALLOUT BADGE "NUOVO" ===== */
+    .nuovo-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #ff6f00;
+      color: white;
+      font-size: 0.625rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    /* ===== DOCUMENT TREE TABS ===== */
+    .doc-filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .doc-filter-tab {
+      padding: 0.375rem 1rem;
+      border-radius: 2rem;
+      border: 1.5px solid var(--stroke-default);
+      background: white;
+      color: var(--text-primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .doc-filter-tab.active {
+      background: var(--primary-base);
+      border-color: var(--primary-base);
+      color: white;
+    }
+    .doc-filter-tab:hover:not(.active) {
+      background: var(--primary-50);
+      border-color: var(--primary-base);
+      color: var(--primary-base);
+    }
+
+    /* ===== AZIONI RAPIDE ===== */
+    .azioni-rapide-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      background: white;
+      border-bottom: 1px solid var(--stroke-light);
+    }
+    .azioni-rapide-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      white-space: nowrap;
+    }
+
+    /* ===== FASCICOLO TABS ===== */
+    .fascicolo-tabs {
+      border-bottom: 2px solid var(--stroke-light);
+      padding: 0 1.5rem;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .fascicolo-tab {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .fascicolo-tab:hover { color: var(--primary-base); }
+    .fascicolo-tab.active {
+      color: var(--primary-base);
+      border-bottom-color: var(--primary-base);
+    }
+    .fascicolo-tab .badge-count {
+      background: var(--primary-50);
+      color: var(--primary-base);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 1rem;
+      margin-left: 4px;
+    }
+
+    /* ===== TRANSMITTED ACTS (highlighted row) ===== */
+    .doc-tree-row.act-transmitted {
+      background: #fff8e1;
+      border-left: 3px solid #f9a825;
+    }
+    .doc-tree-row.act-transmitted:hover { background: #fff3cd; }
+  </style>
+</head>
+<body>
+
+<div class="mud-layout">
+
+  <!-- HEADER -->
+  <header class="mud-appbar" role="banner">
+    <div class="mud-toolbar-appbar">
+      <div class="app-logo-area">
+        <img src="../../assets/images/logo_giustizia.svg" alt="Ministero della Giustizia">
+        <div class="app-logo-text">
+          <span class="ministry">Ministero della Giustizia</span>
+          <span class="app-name">Applicativo Processo Penale</span>
+        </div>
+      </div>
+      <div class="flex-grow-1"></div>
+      <button class="app-support-btn">
+        <span class="material-icons">help_outline</span> Supporto
+      </button>
+      <div class="app-user-area">
+        <div class="app-user-avatar">CR</div>
+        <div class="app-user-info">
+          <span class="user-name">CRISTIANO</span>
+          <span class="user-office">PROCURA DELLA REPUBBLICA PRESSO IL TRIBUNALE ORDINARIO</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mud-main-content">
+    <div class="mud-main-content-wrapper">
+
+      <!-- SIDEBAR -->
+      <div class="app-sidebar-column d-none d-lg-block">
+        <nav class="mud-navmenu">
+          <a class="mud-nav-item" href="#"><span class="material-icons">home</span> Homepage</a>
+          <a class="mud-nav-item active" href="#"><span class="material-icons">search</span> Ricerca fascicoli</a>
+          <a class="mud-nav-item" href="#"><span class="material-icons">description</span> I tuoi atti</a>
+          <div class="mud-nav-group expanded">
+            <button class="mud-nav-item" onclick="this.closest('.mud-nav-group').classList.toggle('expanded')">
+              <span class="material-icons">send</span> Gestione Trasmissioni
+              <span class="material-icons" style="font-size:18px; margin-left:auto">expand_more</span>
+            </button>
+            <div class="mud-nav-group-items">
+              <a class="mud-nav-item menu-highlight" href="07-elenco-post-invio.html">
+                <span class="material-icons" style="font-size:18px">arrow_forward</span> Trasmissioni atti al seguito
+              </a>
+              <a class="mud-nav-item" href="#">
+                <span class="material-icons" style="font-size:18px">folder_shared</span> Trasmissioni atti o fascicolo
+              </a>
+              <a class="mud-nav-item" href="#">
+                <span class="material-icons" style="font-size:18px">mail</span> Trasmissioni documenti per posta
+              </a>
+            </div>
+          </div>
+          <a class="mud-nav-item" href="#"><span class="material-icons">calendar_today</span> Calendario udienze</a>
+        </nav>
+        <button class="sidebar-reduce-btn">
+          <span class="material-icons" style="font-size: 18px;">chevron_left</span> Riduci Menu
+        </button>
+      </div>
+
+      <!-- PAGE CONTENT -->
+      <main class="page-layout-main">
+        <div class="page-layout-main-operative">
+
+          <!-- BREADCRUMB -->
+          <nav class="mud-breadcrumbs" style="padding: 0.5rem 1.5rem;">
+            <ul>
+              <li class="mud-breadcrumb-item"><a href="#">Homepage</a></li>
+              <li class="mud-breadcrumb-separator">/</li>
+              <li class="mud-breadcrumb-item"><a href="07-elenco-post-invio.html">Ricerca fascicoli</a></li>
+              <li class="mud-breadcrumb-separator">/</li>
+              <li class="mud-breadcrumb-item" style="color:var(--text-primary); font-weight:600">Dettaglio fascicolo</li>
+            </ul>
+            <span style="color:var(--text-secondary); font-size:0.75rem">Dati aggiornati al 26/03/2026 alle 15:40</span>
+          </nav>
+
+          <!-- TITOLO FASCICOLO -->
+          <div style="padding: 0.5rem 1.5rem 0.75rem;">
+            <div class="d-flex align-items-start justify-content-between gap-2">
+              <div>
+                <h1 style="font-size:1.5rem; font-weight:700; color:var(--text-primary); margin:0 0 0.25rem">
+                  Fascicolo PM NOTI 2026/621234 BOLOGNA
+                </h1>
+                <p style="font-size:0.875rem; color:var(--text-secondary); margin:0">
+                  Consulta i dettagli del fascicolo, le richieste, i documenti e gli atti
+                </p>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <button class="k-button k-button-sm k-button-outline k-rounded-md" style="color:var(--primary-base)">
+                  <span class="material-icons" style="font-size:16px">manage_search</span> Indicizzazione disponibile
+                </button>
+                <button class="k-button k-button-sm k-button-outline k-rounded-md">
+                  Aggiungi Memo
+                </button>
+              </div>
+            </div>
+            <div style="margin-top:0.5rem">
+              <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base)">
+                <span class="material-icons" style="font-size:16px">add</span> Gestisci tag
+              </button>
+            </div>
+          </div>
+
+          <!-- AZIONI RAPIDE -->
+          <div class="azioni-rapide-bar">
+            <span class="azioni-rapide-label">
+              <span class="material-icons" style="font-size:16px; color:#f9a825">bolt</span>
+              Azioni rapide
+            </span>
+            <button class="k-button k-button-sm k-button-solid k-rounded-md" style="background:#4a148c; color:white; border-color:#4a148c">
+              Redigi/carica atto da firmare
+            </button>
+            <button class="k-button k-button-sm k-button-outline k-rounded-md" style="color:var(--primary-base)">
+              Gestisci capi d'imputazione (3)
+            </button>
+            <button class="k-button k-button-sm k-button-outline k-rounded-md" style="color:var(--primary-base)">
+              <span class="material-icons" style="font-size:16px">lock_open</span> Blocca fascicolo
+            </button>
+            <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--text-secondary)">
+              Altre azioni <span class="material-icons" style="font-size:16px">more_horiz</span>
+            </button>
+          </div>
+
+          <!-- TAB FASCICOLO -->
+          <div class="fascicolo-tabs">
+            <a class="fascicolo-tab active" href="#">Documenti</a>
+            <a class="fascicolo-tab" href="#">Dettagli</a>
+            <a class="fascicolo-tab" href="#">Richieste</a>
+            <a class="fascicolo-tab" href="#">Atti in lavorazione <span class="badge-count">0</span></a>
+            <a class="fascicolo-tab" href="#">Udienze</a>
+            <a class="fascicolo-tab" href="#">Fascicoli di misura <span class="badge-count">6</span></a>
+            <a class="fascicolo-tab" href="#">Monitoraggi</a>
+          </div>
+
+          <!-- SEZIONE DOCUMENTI -->
+          <div style="padding: 1rem 1.5rem; padding-bottom: 4rem;">
+
+            <h2 style="font-size:1.125rem; font-weight:700; color:var(--text-primary); margin:0 0 0.75rem">Documenti</h2>
+
+            <!-- FILTER TABS + EXPANDI -->
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3 flex-wrap">
+              <div class="doc-filter-tabs">
+                <button class="doc-filter-tab" onclick="filterDocs('tutto', this)">Tutto</button>
+                <button class="doc-filter-tab" onclick="filterDocs('contenuto', this)">Contenuto del procedimento</button>
+                <button class="doc-filter-tab" onclick="filterDocs('lavoro', this)">Area di lavoro</button>
+                <button class="doc-filter-tab active" onclick="filterDocs('trasmissioni', this)">Trasmissioni</button>
+                <button class="doc-filter-tab" onclick="filterDocs('ricezioni', this)">Ricezioni</button>
+              </div>
+              <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base)">
+                <span class="material-icons" style="font-size:16px">open_in_full</span> Espandi contenuto
+              </button>
+            </div>
+
+            <!-- SEARCH + ACTIONS TOOLBAR -->
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <div style="position:relative; max-width:320px; flex:1">
+                <div class="k-textbox k-input k-input-outline k-input-md k-rounded-md" style="width:100%">
+                  <span style="padding:0 8px; display:flex; align-items:center">
+                    <span class="material-icons" style="font-size:18px; color:var(--text-secondary)">search</span>
+                  </span>
+                  <input type="text" class="k-input-inner" placeholder="Cerca...">
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-1">
+                <button class="doc-action-btn"><span class="material-icons" style="font-size:18px">sort</span></button>
+                <button class="doc-action-btn"><span class="material-icons outlined" style="font-size:18px">notifications_none</span></button>
+                <button class="k-button k-button-sm k-button-outline k-rounded-md" style="color:var(--primary-base)">
+                  <span class="material-icons" style="font-size:16px">tune</span> Filtri
+                </button>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+              <button class="k-button k-button-sm k-button-outline k-rounded-md" style="color:var(--primary-base)">
+                <span class="material-icons" style="font-size:16px">edit</span> Modifica fascicolo
+              </button>
+              <div class="d-flex align-items-center gap-0">
+                <button class="k-button k-button-sm k-button-outline k-rounded-md" style="color:var(--primary-base); border-right:none; border-radius:4px 0 0 4px">
+                  <span class="material-icons-outlined" style="font-size:16px">menu_book</span> Sfoglia fascicolo
+                </button>
+                <button class="k-button k-button-sm k-button-outline k-rounded-md" style="color:var(--primary-base); border-radius:0 4px 4px 0; padding: 0 6px">
+                  <span class="material-icons" style="font-size:16px">expand_more</span>
+                </button>
+              </div>
+              <button class="k-button k-button-sm k-button-outline k-rounded-md" style="color:var(--primary-base)">
+                <span class="material-icons" style="font-size:16px">visibility</span> Rapporto visibilità
+              </button>
+              <div style="margin-left:auto">
+                <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--text-secondary)">
+                  Modalità di visualizzazione <span class="material-icons" style="font-size:16px">more_vert</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ALBERATURA DOCUMENTI (filtro Trasmissioni attivo) -->
+            <div class="doc-tree">
+
+              <!-- ROOT: Fascicolo -->
+              <div class="doc-tree-row" style="background:var(--neutral-100)">
+                <div class="doc-tree-toggle"><span class="material-icons" style="font-size:16px">expand_more</span></div>
+                <span class="material-icons doc-tree-icon doc-tree-icon-blue" style="font-size:18px">grid_view</span>
+                <span class="doc-tree-label"><strong>PM NOTI 2026/621234 BOLOGNA</strong></span>
+              </div>
+
+              <!-- TRASMISSIONI (folder) -->
+              <div class="doc-tree-row transmission-folder" style="padding-left:2.25rem">
+                <div class="doc-tree-toggle"><span class="material-icons" style="font-size:16px">expand_more</span></div>
+                <span class="material-icons doc-tree-icon" style="color:#1565c0; font-size:18px">upload</span>
+                <span class="doc-tree-label"><strong>Trasmissioni</strong></span>
+              </div>
+
+              <!-- GIP/GUP (sub-folder) -->
+              <div class="doc-tree-row" style="padding-left:3.5rem; background:var(--neutral-50)">
+                <div class="doc-tree-toggle"><span class="material-icons" style="font-size:16px">expand_more</span></div>
+                <span class="material-icons doc-tree-icon doc-tree-icon-blue" style="font-size:18px">list_alt</span>
+                <span class="doc-tree-label"><strong>GIP/GUP</strong></span>
+              </div>
+
+              <!-- FASCICOLO DESTINATARIO -->
+              <div class="doc-tree-row" style="padding-left:4.75rem; background:#f8f9fa">
+                <div class="doc-tree-toggle"><span class="material-icons" style="font-size:16px">expand_more</span></div>
+                <span class="material-icons doc-tree-icon" style="color:var(--primary-300); font-size:18px">folder</span>
+                <span class="doc-tree-label">
+                  <strong>GIP NOTI 2026/621046 BOLOGNA</strong>
+                </span>
+                <span class="doc-tree-count">8 elementi</span>
+              </div>
+
+              <!-- ===== TRASMISSIONE: Richiesta di misura cautelare personale ===== -->
+              <div class="doc-tree-row highlighted" style="padding-left:6rem">
+                <div class="doc-tree-toggle"><span class="material-icons" style="font-size:16px">expand_more</span></div>
+                <span class="material-icons doc-tree-icon" style="color:#1565c0; font-size:18px">mail</span>
+                <span class="doc-tree-label">
+                  <strong>Richiesta di misura cautelare personale - 291 c.p.p.</strong>
+                  <span class="date-info"> (26/03/2026) - COLOMBO MARCO</span>
+                </span>
+                <div class="doc-tree-actions">
+                  <button class="doc-action-btn" title="Visibilità"><span class="material-icons" style="font-size:16px">visibility_off</span></button>
+                  <button class="doc-action-btn apri" onclick="window.location.href='#'">
+                    SFOGLIA <span class="material-icons" style="font-size:14px">arrow_forward</span>
+                  </button>
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">more_vert</span></button>
+                </div>
+              </div>
+
+              <!-- Indice (sotto la trasmissione) -->
+              <div class="doc-tree-row" style="padding-left:7.25rem">
+                <div class="doc-tree-spacer"></div>
+                <span class="material-icons doc-tree-icon doc-tree-icon-blue" style="font-size:18px">list_alt</span>
+                <span class="doc-tree-label">Indice</span>
+                <div class="doc-tree-actions">
+                  <button class="doc-action-btn apri">APRI <span class="material-icons" style="font-size:14px">open_in_new</span></button>
+                </div>
+              </div>
+
+              <!-- FALDONE PRINCIPALE -->
+              <div class="doc-tree-row" style="padding-left:7.25rem">
+                <div class="doc-tree-toggle"><span class="material-icons" style="font-size:16px">expand_more</span></div>
+                <span class="material-icons doc-tree-icon" style="color:var(--primary-300); font-size:18px">folder_open</span>
+                <span class="doc-tree-label"><strong>FALDONE PRINCIPALE</strong></span>
+                <span class="doc-tree-count">4 elementi</span>
+              </div>
+
+              <!-- atto 0: Atto atipico (non trasmesso via wizard) -->
+              <div class="doc-tree-row" style="padding-left:8.5rem">
+                <div class="doc-tree-spacer"></div>
+                <span class="material-icons doc-tree-icon" style="color:var(--text-secondary); font-size:16px">description</span>
+                <span class="doc-tree-label">
+                  Atto atipico
+                  <span class="date-info"> (26/03/2026) - COLOMBO MARCO</span>
+                </span>
+                <div class="doc-tree-actions">
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">visibility_off</span></button>
+                  <!-- INFO TOOLTIP (senza lettera di accompagno) -->
+                  <div class="doc-info-wrapper" onclick="this.classList.toggle('open')">
+                    <button class="doc-action-btn" title="Informazioni trasmissione">
+                      <span class="material-icons-outlined" style="font-size:16px">info</span>
+                    </button>
+                    <div class="doc-info-tooltip" onclick="event.stopPropagation()">
+                      <div class="tooltip-label">Trasmissione</div>
+                      <div class="tooltip-value">Richiesta di misura cautelare personale - 291 c.p.p.</div>
+                      <hr class="tooltip-divider">
+                      <div class="tooltip-label">Data trasmissione</div>
+                      <div class="tooltip-value">26/03/2026</div>
+                    </div>
+                  </div>
+                  <button class="doc-action-btn sfoglia">
+                    SFOGLIA <span class="material-icons" style="font-size:14px">arrow_forward</span>
+                  </button>
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">more_vert</span></button>
+                </div>
+              </div>
+
+              <!-- atto 1: Richiesta di archiviazione -->
+              <div class="doc-tree-row" style="padding-left:8.5rem">
+                <div class="doc-tree-spacer"></div>
+                <span class="material-icons doc-tree-icon" style="color:var(--text-secondary); font-size:16px">description</span>
+                <span class="doc-tree-label">
+                  Richiesta di archiviazione noti - 408 c. 1, 411 c.p.p.
+                  <span class="date-info"> (25/03/2026) - COLOMBO MARCO</span>
+                </span>
+                <div class="doc-tree-actions">
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">visibility_off</span></button>
+                  <!-- INFO TOOLTIP -->
+                  <div class="doc-info-wrapper" onclick="this.classList.toggle('open')">
+                    <button class="doc-action-btn" title="Informazioni trasmissione">
+                      <span class="material-icons-outlined" style="font-size:16px">info</span>
+                    </button>
+                    <div class="doc-info-tooltip" onclick="event.stopPropagation()">
+                      <div class="tooltip-label">Trasmissione</div>
+                      <div class="tooltip-value">Richiesta di misura cautelare personale - 291 c.p.p.</div>
+                      <hr class="tooltip-divider">
+                      <div class="tooltip-label">Data trasmissione</div>
+                      <div class="tooltip-value">26/03/2026</div>
+                      <hr class="tooltip-divider">
+                      <button class="tooltip-action-link" onclick="openLetteraModal(event)">
+                        <span class="material-icons" style="font-size:16px">description</span>
+                        Apri Lettera di accompagno
+                      </button>
+                    </div>
+                  </div>
+                  <button class="doc-action-btn sfoglia">
+                    SFOGLIA <span class="material-icons" style="font-size:14px">arrow_forward</span>
+                  </button>
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">more_vert</span></button>
+                </div>
+              </div>
+
+              <!-- atto 2: Decreto di citazione -->
+              <div class="doc-tree-row" style="padding-left:8.5rem">
+                <div class="doc-tree-spacer"></div>
+                <span class="material-icons doc-tree-icon" style="color:var(--text-secondary); font-size:16px">description</span>
+                <span class="doc-tree-label">
+                  Decreto di citazione diretta a giudizio
+                  <span class="date-info"> (24/03/2026) - COLOMBO MARCO</span>
+                </span>
+                <div class="doc-tree-actions">
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">visibility_off</span></button>
+                  <!-- INFO TOOLTIP -->
+                  <div class="doc-info-wrapper" onclick="this.classList.toggle('open')">
+                    <button class="doc-action-btn" title="Informazioni trasmissione">
+                      <span class="material-icons-outlined" style="font-size:16px">info</span>
+                    </button>
+                    <div class="doc-info-tooltip" onclick="event.stopPropagation()">
+                      <div class="tooltip-label">Trasmissione</div>
+                      <div class="tooltip-value">Richiesta di misura cautelare personale - 291 c.p.p.</div>
+                      <hr class="tooltip-divider">
+                      <div class="tooltip-label">Data trasmissione</div>
+                      <div class="tooltip-value">26/03/2026</div>
+                      <hr class="tooltip-divider">
+                      <button class="tooltip-action-link" onclick="openLetteraModal(event)">
+                        <span class="material-icons" style="font-size:16px">description</span>
+                        Apri Lettera di accompagno
+                      </button>
+                    </div>
+                  </div>
+                  <button class="doc-action-btn sfoglia">
+                    SFOGLIA <span class="material-icons" style="font-size:14px">arrow_forward</span>
+                  </button>
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">more_vert</span></button>
+                </div>
+              </div>
+
+              <!-- atto 3: Verbale di interrogatorio -->
+              <div class="doc-tree-row" style="padding-left:8.5rem">
+                <div class="doc-tree-spacer"></div>
+                <span class="material-icons doc-tree-icon" style="color:var(--text-secondary); font-size:16px">description</span>
+                <span class="doc-tree-label">
+                  Verbale di interrogatorio dell'indagato
+                  <span class="date-info"> (20/03/2026) - COLOMBO MARCO</span>
+                </span>
+                <div class="doc-tree-actions">
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">visibility_off</span></button>
+                  <!-- INFO TOOLTIP -->
+                  <div class="doc-info-wrapper" onclick="this.classList.toggle('open')">
+                    <button class="doc-action-btn" title="Informazioni trasmissione">
+                      <span class="material-icons-outlined" style="font-size:16px">info</span>
+                    </button>
+                    <div class="doc-info-tooltip" onclick="event.stopPropagation()">
+                      <div class="tooltip-label">Trasmissione</div>
+                      <div class="tooltip-value">Richiesta di misura cautelare personale - 291 c.p.p.</div>
+                      <hr class="tooltip-divider">
+                      <div class="tooltip-label">Data trasmissione</div>
+                      <div class="tooltip-value">26/03/2026</div>
+                      <hr class="tooltip-divider">
+                      <button class="tooltip-action-link" onclick="openLetteraModal(event)">
+                        <span class="material-icons" style="font-size:16px">description</span>
+                        Apri Lettera di accompagno
+                      </button>
+                    </div>
+                  </div>
+                  <button class="doc-action-btn sfoglia">
+                    SFOGLIA <span class="material-icons" style="font-size:14px">arrow_forward</span>
+                  </button>
+                  <button class="doc-action-btn"><span class="material-icons" style="font-size:16px">more_vert</span></button>
+                </div>
+              </div>
+
+              <!-- Altri elementi della trasmissione (collassati/vuoti) -->
+              <div class="doc-tree-row" style="padding-left:6rem; background:#f8f9fa; opacity:0.7">
+                <div class="doc-tree-toggle"><span class="material-icons" style="font-size:16px">chevron_right</span></div>
+                <span class="material-icons doc-tree-icon" style="color:#1565c0; font-size:18px">mail</span>
+                <span class="doc-tree-label" style="color:var(--text-secondary)">
+                  <em>Altre trasmissioni (4)...</em>
+                </span>
+              </div>
+
+            </div>
+            <!-- fine doc-tree -->
+
+
+
+          </div>
+          <!-- fine sezione documenti -->
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="r-bg-dark-blue-03" style="padding: 1.5rem 2rem; margin-top: auto;">
+    <div class="d-flex align-items-center gap-3" style="color: white;">
+      <img src="../../assets/images/logo_giustizia.svg" alt="Ministero della Giustizia" style="width: 36px; height: 40px; flex-shrink: 0;">
+      <div>
+        <div style="font-size: 0.8125rem; font-weight: 600;">Ministero della Giustizia</div>
+        <div style="font-size: 0.9375rem; font-weight: 700;">Applicativo Processo Penale</div>
+      </div>
+    </div>
+    <div style="color: rgba(255,255,255,0.6); font-size: 0.75rem; margin-top: 1rem;">
+      Versione dell'applicativo: 4.2.0
+    </div>
+  </footer>
+
+</div>
+
+<!-- MODAL LETTERA DI ACCOMPAGNO -->
+<div id="modal-lettera" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:99999; align-items:center; justify-content:center;" onclick="closeLetteraModal()">
+  <div style="background:white; border-radius:0.5rem; width:min(90vw,760px); max-height:90vh; display:flex; flex-direction:column; box-shadow:0 8px 32px rgba(0,0,0,0.3);" onclick="event.stopPropagation()">
+    <!-- Header modale -->
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:0.875rem 1.25rem; border-bottom:1px solid #e0e0e0; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <span class="material-icons" style="color:var(--primary-base)">description</span>
+        <span style="font-weight:700; font-size:1rem; color:var(--text-primary)">Lettera di accompagno</span>
+        <span style="font-size:0.75rem; color:var(--text-secondary); margin-left:0.25rem">PM NOTI 2026/621234 — 26/03/2026</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.25rem;">
+        <button class="doc-action-btn" title="Scarica" style="opacity:0.45; cursor:default" disabled><span class="material-icons" style="font-size:18px">download</span></button>
+        <button class="doc-action-btn" title="Stampa" style="opacity:0.45; cursor:default" disabled><span class="material-icons" style="font-size:18px">print</span></button>
+        <button onclick="closeLetteraModal()" style="background:none; border:none; cursor:pointer; padding:0.3rem; border-radius:4px; display:flex; align-items:center; margin-left:0.25rem;">
+          <span class="material-icons" style="color:var(--text-secondary); font-size:22px">close</span>
+        </button>
+      </div>
+    </div>
+    <!-- Toolbar PDF viewer (simulata) -->
+    <div style="display:flex; align-items:center; justify-content:center; gap:0.75rem; padding:0.5rem 1rem; background:#f5f5f5; border-bottom:1px solid #e0e0e0; font-size:0.8125rem; color:var(--text-secondary); flex-shrink:0;">
+      <button class="doc-action-btn" style="opacity:0.4" disabled><span class="material-icons" style="font-size:18px">navigate_before</span></button>
+      <span style="font-weight:600">1 / 1</span>
+      <button class="doc-action-btn" style="opacity:0.4" disabled><span class="material-icons" style="font-size:18px">navigate_next</span></button>
+      <span style="color:#ccc; margin:0 0.25rem">|</span>
+      <button class="doc-action-btn" style="opacity:0.4" disabled><span class="material-icons" style="font-size:18px">remove</span></button>
+      <span style="font-weight:600">100%</span>
+      <button class="doc-action-btn" style="opacity:0.4" disabled><span class="material-icons" style="font-size:18px">add</span></button>
+    </div>
+    <!-- Contenuto documento -->
+    <div style="flex:1; overflow-y:auto; background:#e8e8e8; padding:1.75rem; display:flex; justify-content:center;">
+      <div style="background:white; width:100%; max-width:580px; padding:3rem 3.25rem; box-shadow:0 2px 12px rgba(0,0,0,0.18); min-height:480px; font-family:'Times New Roman',serif; font-size:0.9375rem; line-height:1.75; color:#111;">
+        <div style="text-align:center; margin-bottom:2rem;">
+          <strong>PROCURA DELLA REPUBBLICA</strong><br>
+          <strong>PRESSO IL TRIBUNALE ORDINARIO DI BOLOGNA</strong>
+        </div>
+        <p style="margin:0 0 0.5rem"><strong>Proc. Pen. n.</strong> PM NOTI 2026/621234</p>
+        <p style="margin:0 0 0.5rem"><strong>A carico di:</strong> COLOMBO MARCO</p>
+        <p style="margin:0 0 1.5rem"><strong>Reato:</strong> Art. 640 c.p. - Truffa</p>
+        <p style="text-align:center; margin:0 0 1.5rem"><strong>LETTERA DI ACCOMPAGNO</strong></p>
+        <p style="margin:0 0 0.75rem">Con la presente si trasmette al GIP il fascicolo relativo alla richiesta di misura cautelare personale ai sensi dell'art. 291 c.p.p.</p>
+        <p style="margin:0 0 0.5rem">Si trasmettono i seguenti atti:</p>
+        <ol style="margin:0 0 2rem; padding-left:1.5rem;">
+          <li style="margin-bottom:0.25rem">Richiesta di archiviazione noti - 408 c. 1, 411 c.p.p. (25/03/2026)</li>
+          <li style="margin-bottom:0.25rem">Decreto di citazione diretta a giudizio (24/03/2026)</li>
+          <li style="margin-bottom:0.25rem">Verbale di interrogatorio dell'indagato (20/03/2026)</li>
+        </ol>
+        <p style="margin:0 0 0.25rem">Bologna, 26/03/2026</p>
+        <p style="margin:0 0 0.25rem"><strong>Il Pubblico Ministero</strong></p>
+        <p style="font-style:italic; margin:0">Dott. ALFONSO ROBERTO</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRESENTER BAR -->
+<div class="presenter-bar">
+  <div class="presenter-bar-steps">
+    <a class="presenter-bar-step-item completed" href="01-elenco-trasmissioni.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Elenco</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="02-wizard-ricerca-fascicolo.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Ricerca</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="03-wizard-alberatura.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Selezione Atti</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="04-wizard-lettera.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Lettera</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="05-wizard-associazione.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Associazione</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="06-wizard-destinatario.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Destinatario</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item completed" href="07-elenco-post-invio.html"><span class="presenter-bar-step-num"><span class="material-icons" style="font-size:12px">check</span></span> Conferma</a>
+    <span class="material-icons presenter-bar-arrow">chevron_right</span>
+    <a class="presenter-bar-step-item active" href="#"><span class="presenter-bar-step-num">8</span> Dettaglio Doc.</a>
+  </div>
+  <span class="presenter-bar-step">Step 8/8</span>
+  
+  <div class="presenter-bar-nav">
+    <a href="07-elenco-post-invio.html">← Precedente</a>
+    <a href="01-elenco-trasmissioni.html" class="primary">Ricomincia →</a>
+  </div>
+</div>
+
+<style>
+  .presenter-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(0,0,0,0.88); color:white; padding:0.75rem 1.5rem; display:flex; align-items:center; gap:1.5rem; z-index:10000; font-size:0.875rem; }
+  .presenter-bar-steps { display:flex; align-items:center; gap:0; border-right:1px solid rgba(255,255,255,0.2); padding-right:1rem; margin-right:0.5rem; }
+  .presenter-bar-step-item { display:flex; align-items:center; gap:0.375rem; padding:0.25rem 0.5rem; font-size:0.75rem; font-weight:600; color:rgba(255,255,255,0.5); text-decoration:none; white-space:nowrap; }
+  .presenter-bar-step-item.active { color:#90caf9; } .presenter-bar-step-item.completed { color:#81c784; }
+  .presenter-bar-step-num { width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.6875rem; font-weight:700; border:2px solid currentColor; flex-shrink:0; }
+  .presenter-bar-step-item.active .presenter-bar-step-num { background:#90caf9; color:rgba(0,0,0,0.88); border-color:#90caf9; }
+  .presenter-bar-step-item.completed .presenter-bar-step-num { background:#81c784; color:rgba(0,0,0,0.88); border-color:#81c784; }
+  .presenter-bar-arrow { color:rgba(255,255,255,0.3); font-size:16px; margin:0 0.125rem; user-select:none; }
+  .presenter-bar-step { font-weight:700; color:#90caf9; white-space:nowrap; }
+  .presenter-bar-note { flex:1; line-height:1.4; }
+  .presenter-bar-nav { display:flex; gap:0.5rem; flex-shrink:0; }
+  .presenter-bar-nav a { padding:0.375rem 1rem; border-radius:4px; background:rgba(255,255,255,0.15); color:white; text-decoration:none; font-weight:600; font-size:0.8125rem; }
+  .presenter-bar-nav a:hover { background:rgba(255,255,255,0.3); } .presenter-bar-nav a.primary { background:var(--primary-500); }
+  .proto-callout { position:relative; }
+  .proto-callout::after { content:attr(data-callout); position:absolute; top:-8px; right:-8px; background:#ff6f00; color:white; font-size:0.625rem; font-weight:700; padding:1px 6px; border-radius:8px; white-space:nowrap; z-index:100; pointer-events:none; }
+</style>
+
+<script>
+  function filterDocs(type, btn) {
+    document.querySelectorAll('.doc-filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Close tooltips when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.doc-info-wrapper')) {
+      document.querySelectorAll('.doc-info-wrapper.open').forEach(el => el.classList.remove('open'));
+    }
+  });
+
+  function openLetteraModal(e) {
+    e.stopPropagation();
+    document.querySelectorAll('.doc-info-wrapper.open').forEach(el => el.classList.remove('open'));
+    const modal = document.getElementById('modal-lettera');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLetteraModal() {
+    const modal = document.getElementById('modal-lettera');
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLetteraModal();
+    if (e.key === 'ArrowLeft') window.location.href = '07-elenco-post-invio.html';
+    if (e.key === 'ArrowRight') window.location.href = '01-elenco-trasmissioni.html';
+  });
+</script>
+
+</body>
+</html>
