@@ -75,11 +75,11 @@
         <div class="page-layout-main-operative">
 
           <!-- NOTIFICA SUCCESSO -->
-          <div style="background:#e8f5e9; border:1px solid #81c784; border-radius:0.5rem; padding:1rem 1.5rem; margin:1rem 1.5rem; display:flex; align-items:center; gap:0.75rem;">
-            <span class="material-icons" style="color:var(--status-success-primary); font-size:24px">check_circle</span>
+          <div style="background:#e8f5e9; border-left:4px solid var(--status-success-primary); padding:1rem 1.5rem; margin:0; display:flex; align-items:center; gap:0.75rem;">
+            <span class="material-icons" style="color:var(--status-success-primary); font-size:24px; flex-shrink:0">check_circle</span>
             <div>
-              <div style="font-weight:600; color:var(--text-primary)">Trasmissione inviata con successo!</div>
-              <div style="font-size:0.8125rem; color:var(--text-secondary)">La trasmissione per il fascicolo PM NOTI 2026/621234 BOLOGNA è stata inviata a Tribunale Ordinario di Bologna.</div>
+              <div style="font-weight:600; color:var(--text-primary); font-size:1rem">Trasmissione inviata con successo!</div>
+              <div style="font-size:0.875rem; color:var(--text-secondary)">La trasmissione per il fascicolo PM NOTI 2026/621234 BOLOGNA è stata inviata a Tribunale Ordinario di Bologna.</div>
             </div>
             <button style="margin-left:auto; background:none; border:none; cursor:pointer;" onclick="this.closest('div[style]').style.display='none'">
               <span class="material-icons" style="color:var(--text-secondary)">close</span>
@@ -87,114 +87,123 @@
           </div>
 
           <!-- BREADCRUMB -->
-          <nav class="mud-breadcrumbs" style="padding: 0.5rem 1.5rem;">
+          <nav class="mud-breadcrumbs">
             <ul>
               <li class="mud-breadcrumb-item"><a href="#">Homepage</a></li>
               <li class="mud-breadcrumb-separator">/</li>
               <li class="mud-breadcrumb-item"><a href="#">Gestione Trasmissioni</a></li>
               <li class="mud-breadcrumb-separator">/</li>
-              <li class="mud-breadcrumb-item" style="color: var(--text-primary); font-weight: 600;">Trasmissioni atti al seguito</li>
+              <li class="mud-breadcrumb-item" style="color: var(--text-primary); font-weight: 600; font-size:1rem">Trasmissioni atti al seguito</li>
             </ul>
-            <span style="color: var(--text-secondary); font-size: 0.75rem;">Dati aggiornati al 26/03/2026 alle 15:35</span>
+            <div class="breadcrumb-meta">
+              <span>Dati aggiornati al 26/03/2026 alle 15:35</span>
+              <a href="#"><span class="material-icons" style="font-size:16px">refresh</span> Aggiorna contenuti</a>
+            </div>
           </nav>
 
           <!-- TITOLO + AZIONI -->
-          <div class="d-flex align-items-center justify-content-between r-px-24 r-py-16">
+          <div class="d-flex align-items-center justify-content-between r-px-24 r-py-16" style="background:white; border-bottom:1px solid var(--stroke-light);">
             <div>
-              <h1 class="r-typo-h4 r-m-0">Trasmissioni atti al seguito</h1>
+              <h1 class="page-title-real">Trasmissioni atti al seguito</h1>
               <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0.25rem 0 0;">Gestisci le trasmissioni di atti al seguito di una richiesta verso altri uffici giudiziari.</p>
             </div>
             <div class="d-flex gap-2">
-              <button class="k-button k-button-md k-button-solid k-button-solid-primary k-rounded-md" onclick="window.location.href='02-wizard-ricerca-fascicolo.html'">
-                <span class="material-icons" style="font-size:18px; margin-right:4px">add</span>Nuova trasmissione
+              <button class="btn-primary-real" onclick="window.location.href='02-wizard-ricerca-fascicolo.html'">
+                <span class="material-icons" style="font-size:18px">add</span>Nuova trasmissione
               </button>
             </div>
           </div>
 
           <!-- CONTENUTO -->
-          <div class="page-container h-100 v-scroll r-px-24">
+          <div class="page-container h-100 v-scroll r-px-24" style="padding-top:1.5rem;">
 
             <!-- GRIGLIA con la NUOVA riga evidenziata -->
-            <div class="k-grid" style="border: 1px solid var(--stroke-light); border-radius: 0.25rem; overflow: hidden;">
-              <table class="k-grid-table" style="width:100%">
-                <thead class="k-grid-header">
+            <div class="k-grid-real">
+              <table>
+                <thead>
                   <tr>
-                    <th style="width:25%">Fascicolo<br><span style="font-size:0.7rem;font-weight:400;color:var(--text-secondary)">Data creazione</span></th>
-                    <th style="width:15%">Indagati</th>
-                    <th style="width:15%">Destinatario</th>
+                    <th style="width:26%">
+                      <button class="sort-btn">Fascicolo <span class="material-icons" style="font-size:16px;opacity:0.5">unfold_more</span></button>
+                      <span class="col-sub">Data creazione</span>
+                    </th>
+                    <th style="width:14%">Indagati</th>
+                    <th style="width:16%">Destinatario</th>
                     <th style="width:12%">Stato</th>
                     <th style="width:12%">Data invio</th>
-                    <th style="width:10%">Atti</th>
-                    <th style="width:11%">Azioni</th>
+                    <th style="width:8%">Atti</th>
+                    <th style="width:12%">Azioni</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <!-- NUOVA RIGA - EVIDENZIATA -->
-                  <tr style="background:var(--primary-50); border-left:4px solid var(--primary-base);">
+                  <!-- NUOVA RIGA - EVIDENZIATA con callout -->
+                  <tr style="background:var(--primary-50); border-left:3px solid var(--primary-base);" class="proto-callout" data-callout="Nuova">
                     <td>
-                      <div style="font-weight:700; color:var(--primary-base)">PM NOTI 2026/621234 BOLOGNA</div>
-                      <div style="font-size:0.8125rem; color:var(--text-secondary)">26/03/2026</div>
+                      <div class="cell-primary" style="color:var(--primary-base)">PM NOTI 2026/621234 BOLOGNA</div>
+                      <div class="cell-secondary">26/03/2026</div>
                     </td>
                     <td style="font-weight:600">COLOMBO MARCO</td>
-                    <td style="font-size:0.8125rem; font-weight:600">Tribunale Ordinario<br>Bologna</td>
+                    <td style="font-size:0.9375rem; font-weight:600">Tribunale Ordinario<br><span style="font-weight:400;font-size:0.875rem;color:var(--text-secondary)">Bologna</span></td>
                     <td><span class="badge-stato badge-stato-inviata"><span class="material-icons" style="font-size:14px">check_circle</span> Inviata</span></td>
                     <td style="font-weight:600">26/03/2026</td>
                     <td style="text-align:center; font-weight:600">3</td>
-                    <td>
-                      <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base); font-weight:600">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                    <td style="white-space:nowrap">
+                      <button class="dettaglio-link" onclick="window.location.href='08-dettaglio-fascicolo-documenti.html'">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                      <button class="more-actions-btn"><span class="material-icons">more_vert</span></button>
                     </td>
                   </tr>
                   <!-- RIGHE ESISTENTI -->
                   <tr>
                     <td>
-                      <div style="font-weight:600; color:var(--text-primary)">PM NOTI 2026/621150 BOLOGNA</div>
-                      <div style="font-size:0.8125rem; color:var(--text-secondary)">20/03/2026</div>
+                      <div class="cell-primary">PM NOTI 2026/621150 BOLOGNA</div>
+                      <div class="cell-secondary">20/03/2026</div>
                     </td>
                     <td>ROSSI MARIO</td>
-                    <td style="font-size:0.8125rem">GIP/GUP<br>Tribunale Ordinario Bologna</td>
+                    <td style="font-size:0.9375rem">GIP/GUP<br><span style="font-size:0.875rem;color:var(--text-secondary)">Tribunale Ordinario Bologna</span></td>
                     <td><span class="badge-stato badge-stato-inviata"><span class="material-icons" style="font-size:14px">check_circle</span> Inviata</span></td>
                     <td>22/03/2026</td>
                     <td style="text-align:center">3</td>
-                    <td>
-                      <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base); font-weight:600">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                    <td style="white-space:nowrap">
+                      <button class="dettaglio-link">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                      <button class="more-actions-btn"><span class="material-icons">more_vert</span></button>
                     </td>
                   </tr>
-
                   <tr>
                     <td>
-                      <div style="font-weight:600; color:var(--text-primary)">PM NOTI 2025/620654 BOLOGNA</div>
-                      <div style="font-size:0.8125rem; color:var(--text-secondary)">05/03/2026</div>
+                      <div class="cell-primary">PM NOTI 2025/620654 BOLOGNA</div>
+                      <div class="cell-secondary">05/03/2026</div>
                     </td>
                     <td>NERI GIUSEPPE</td>
-                    <td style="font-size:0.8125rem">GIP/GUP<br>Tribunale Ordinario Bologna</td>
+                    <td style="font-size:0.9375rem">GIP/GUP<br><span style="font-size:0.875rem;color:var(--text-secondary)">Tribunale Ordinario Bologna</span></td>
                     <td><span class="badge-stato badge-stato-rifiutata"><span class="material-icons" style="font-size:14px">cancel</span> Rifiutata</span></td>
                     <td>08/03/2026</td>
                     <td style="text-align:center">4</td>
-                    <td>
-                      <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base); font-weight:600">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                    <td style="white-space:nowrap">
+                      <button class="dettaglio-link">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                      <button class="more-actions-btn"><span class="material-icons">more_vert</span></button>
                     </td>
                   </tr>
                   <tr>
                     <td>
-                      <div style="font-weight:600; color:var(--text-primary)">PM NOTI 2025/620432 BOLOGNA</div>
-                      <div style="font-size:0.8125rem; color:var(--text-secondary)">28/02/2026</div>
+                      <div class="cell-primary">PM NOTI 2025/620432 BOLOGNA</div>
+                      <div class="cell-secondary">28/02/2026</div>
                     </td>
                     <td>ROMANO FRANCESCA</td>
-                    <td style="font-size:0.8125rem">GIP/GUP<br>Tribunale Ordinario Bologna</td>
+                    <td style="font-size:0.9375rem">GIP/GUP<br><span style="font-size:0.875rem;color:var(--text-secondary)">Tribunale Ordinario Bologna</span></td>
                     <td><span class="badge-stato badge-stato-inviata"><span class="material-icons" style="font-size:14px">check_circle</span> Inviata</span></td>
                     <td>01/03/2026</td>
                     <td style="text-align:center">7</td>
-                    <td>
-                      <button class="k-button k-button-sm k-button-flat k-rounded-md" style="color:var(--primary-base); font-weight:600">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                    <td style="white-space:nowrap">
+                      <button class="dettaglio-link">DETTAGLIO <span class="material-icons" style="font-size:16px">arrow_forward</span></button>
+                      <button class="more-actions-btn"><span class="material-icons">more_vert</span></button>
                     </td>
                   </tr>
                 </tbody>
               </table>
-              <div class="k-pager" style="border-top: 1px solid var(--stroke-light); padding: 0.5rem 1rem; display:flex; align-items:center; justify-content:space-between;">
-                <div class="d-flex align-items-center gap-2">
+              <div class="k-pager-real">
+                <div class="d-flex align-items-center gap-1">
                   <button class="k-button k-button-flat k-button-sm" disabled><span class="material-icons">first_page</span></button>
                   <button class="k-button k-button-flat k-button-sm" disabled><span class="material-icons">chevron_left</span></button>
-                  <span class="k-pager-numbers"><span class="k-button k-pager-number k-selected" style="background:var(--primary-base); color:white; border-radius:4px; padding:2px 8px">1</span></span>
+                  <span style="background:var(--primary-base); color:white; border-radius:4px; padding:2px 8px; font-size:0.875rem; font-weight:600">1</span>
                   <button class="k-button k-button-flat k-button-sm" disabled><span class="material-icons">chevron_right</span></button>
                   <button class="k-button k-button-flat k-button-sm" disabled><span class="material-icons">last_page</span></button>
                 </div>
